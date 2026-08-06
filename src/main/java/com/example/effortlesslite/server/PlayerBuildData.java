@@ -2,7 +2,9 @@ package com.example.effortlesslite.server;
 
 import com.example.effortlesslite.build.BuildMode;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.*;
@@ -23,8 +25,8 @@ import java.util.*;
 public class PlayerBuildData {
 
     /** 拡張リーチのモディファイアID */
-    public static final ResourceLocation REACH_MODIFIER_ID =
-            ResourceLocation.fromNamespaceAndPath("effortlesslite", "extended_reach");
+    public static final Identifier REACH_MODIFIER_ID =
+            Identifier.fromNamespaceAndPath("effortlesslite", "extended_reach");
 
     /** 拡張リーチで加算する距離 (バニラ默認5 + 27 = 32ブロック) */
     public static final double EXTENDED_REACH_BONUS = 27.0;
@@ -57,21 +59,14 @@ public class PlayerBuildData {
     // ─────────────────────────────────────────────
 
     /**
-     * ブロック配置操作をUndoスタックに積む。
+     * ブロック配置操�をUndoスタックに積む。
      * 「Undoしたときにこれらの座標を空気に戻す」という情報を保存する。
-     *
-     * @param uuid      プレイヤーUUID
-     * @param positions 配置したブロックの座標リスト
      */
-    public static void pushPlaceUndo(UUID uuid, List<BlockPos> positions,
-                                     net.minecraft.server.level.ServerLevel level) {
+    public static void pushPlaceUndo(UUID uuid, List<BlockPos> positions, ServerLevel level) {
         if (positions.isEmpty()) return;
-        // 配置前の状態（=AIR）をスナップショットとして保存
-        // ※ このメソッドは配置「後」に呼ばれるため、現在は配置済み状態だが
-        //   Undoで戻す先は AIR なので AIR を記録する
         Map<BlockPos, BlockState> snapshot = new LinkedHashMap<>();
         for (BlockPos pos : positions) {
-            snapshot.put(pos.immutable(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            snapshot.put(pos.immutable(), Blocks.AIR.defaultBlockState());
         }
         pushUndo(uuid, snapshot);
     }
@@ -79,9 +74,6 @@ public class PlayerBuildData {
     /**
      * ブロック削除操作をUndoスタックに積む。
      * 「Undoしたときにこれらの座標を元の状態に戻す」という情報を保存する。
-     *
-     * @param uuid     プレイヤーUUID
-     * @param snapshot 削除前のブロック状態 { pos → 元のBlockState }
      */
     public static void pushEraseUndo(UUID uuid, Map<BlockPos, BlockState> snapshot) {
         if (snapshot.isEmpty()) return;
@@ -90,14 +82,10 @@ public class PlayerBuildData {
 
     /**
      * Undo を実行する。
-     * スタックから取り出したマップの通りにブロックを復元する。
+     * スタックから取り出したマークの通りにブロックを復元する。
      * 復元前の状態を Redo スタックに積む。
-     *
-     * @param uuid  プレイヤーUUID
-     * @param level サーバーレベル
-     * @return Undo が実行されたか
      */
-    public static boolean performUndo(UUID uuid, net.minecraft.server.level.ServerLevel level) {
+    public static boolean performUndo(UUID uuid, ServerLevel level) {
         Deque<Map<BlockPos, BlockState>> undo = undoStacks.get(uuid);
         if (undo == null || undo.isEmpty()) return false;
 
@@ -119,14 +107,10 @@ public class PlayerBuildData {
 
     /**
      * Redo を実行する。
-     * スタックから取り出したマップの通りにブロックを復元する。
+     * スタックから取り出したマークの通りにブロックを復元する。
      * 復元前の状態を Undo スタックに積む。
-     *
-     * @param uuid  プレイヤーUUID
-     * @param level サーバーレベル
-     * @return Redo が実行されたか
      */
-    public static boolean performRedo(UUID uuid, net.minecraft.server.level.ServerLevel level) {
+    public static boolean performRedo(UUID uuid, ServerLevel level) {
         Deque<Map<BlockPos, BlockState>> redo = redoStacks.get(uuid);
         if (redo == null || redo.isEmpty()) return false;
 
@@ -164,7 +148,7 @@ public class PlayerBuildData {
         Deque<Map<BlockPos, BlockState>> undo = getUndoStack(uuid);
         undo.push(new LinkedHashMap<>(snapshot));
         while (undo.size() > MAX_HISTORY) undo.pollLast();
-        // 新しい操作が積まれたら Redo をクリア
+        // 新しい操作が積まれたらRedoをクリア
         getRedoStack(uuid).clear();
     }
 

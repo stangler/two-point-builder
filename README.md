@@ -1,6 +1,6 @@
 # 🏗️ Effortless Lite
 
-Minecraft 1.21.1 / NeoForge 向けの簡易建築支援Mod。
+Minecraft 26.1.2 / NeoForge 向けの簡易建築支援Mod。
 [Effortless Building](https://www.curseforge.com/minecraft/mc-mods/effortless-building) にインスパイアされた軽量版です。
 
 ---
@@ -9,18 +9,18 @@ Minecraft 1.21.1 / NeoForge 向けの簡易建築支援Mod。
 
 ### 📋 必要なもの
 
-- **Minecraft Java Edition 1.21.1**
-- **NeoForge 21.1.172**
+- **Minecraft Java Edition 26.1.2**
+- **NeoForge 26.1.2.84**
 
 ### 📝 手順
 
-1. [NeoForge 公式サイト](https://neoforged.net/) から **NeoForge 21.1.172** のインストーラーをダウンロードして実行する
+1. [NeoForge 公式サイト](https://neoforged.net/) から **NeoForge 26.1.2.84** のインストーラーをダウンロードして実行する
 2. `effortlesslite-1.0.0.jar` を以下のフォルダに置く
 
    ```
    %appdata%\.minecraft\mods\
    ```
-3. Minecraft Launcher で **NeoForge 1.21.1** プロファイルを選択して起動する
+3. Minecraft Launcher で **NeoForge 26.1.2** プロファイルを選択して起動する
 
 ---
 
@@ -38,6 +38,7 @@ Minecraft 1.21.1 / NeoForge 向けの簡易建築支援Mod。
 | **🎯 拡張リーチ** | 最大32ブロック先にブロックを配置・削除可能 |
 | **🧩 特殊ブロック対応** | ドア・階段・ガラスペイン・エンドロッドなど向きや形状が変わるブロックも、クリックした面とプレイヤーの向きを反映して正しく配置 |
 | **👁️ プレビュー** | 配置予定ブロックをシアン色、削除予定ブロックを赤色のアウトラインで可視化 |
+| **📐 寸法表示** | プレビュー中・配置後に選択範囲の寸法（X×Y×Z）と合計ブロック数をHUDに表示（配置後は3秒間表示され、最後の1秒でフェードアウト） |
 
 ---
 
@@ -76,26 +77,32 @@ Minecraft 1.21.1 / NeoForge 向けの簡易建築支援Mod。
 > **削除: Normal モード**の場合は1クリックで即座に1ブロック削除されます。
 > 削除した操作も **[Z]** キーで Undo できます。
 
+### 📐 寸法表示
+
+- プレビュー中は選択範囲の寸法（例: `5 × 3 × 2 ブロック`）と合計ブロック数がHUDに表示されます
+- 配置・削除確定後も3秒間表示が継続され、最後の1秒でフェードアウトします
+- 1軸のみの場合は `5 ブロック`、2軸の場合は `5ブロック × 3ブロック` のように省略表示されます
+
 ---
 
 ## 📁 プロジェクト構成
 
 ```
 src/main/java/com/example/effortlesslite/
-├── 📄 EffortlessLite.java          # メインクラス
+├── 📄 EffortlessLite.java          # メインクラス（ネットワーク・キーバインド登録、ログイン/ログアウト時のリーチ修復・データクリーンアップ）
 │
 ├── 📂 build/
 │   ├── BuildMode.java           # ビルドモード列挙 (NORMAL/LINE/WALL/FLOOR/CUBE + 削除モード5種)
 │   ├── MirrorAxis.java          # ミラー軸列挙 (NONE/X/Z/XZ)
 │   ├── BuildState.java          # クライアント側状態管理 (始点・モード)
-│   └── BlockCalculator.java     # ブロック座標計算ロジック (コアアルゴリズム)
+│   └── BlockCalculator.java     # ブロック座標計算ロジック (コアアルゴリズム、最大512ブロック)
 │
 ├── 📂 client/
 │   ├── ModKeyBindings.java      # キーバインド定義・登録
-│   ├── ClientBuildHandler.java  # キー入力・右クリックの処理
-│   ├── DimensionDisplayState.java # 寸法表示の状態管理
+│   ├── ClientBuildHandler.java  # キー入力・右クリックの処理、プレビュー計算
+│   ├── DimensionDisplayState.java # 寸法表示の状態管理（プレビュー中・配置後のタイマー・フェードアウト）
 │   ├── PreviewRenderer.java     # ゴーストブロックのアウトライン描画（配置=シアン・削除=赤）
-│   └── HudRenderer.java         # 画面左上のHUD表示
+│   └── HudRenderer.java         # 画面左上のHUD表示（モード・ミラー・操作ヒント・寸法・合計ブロック数）
 │
 ├── 📂 network/
 │   ├── ModNetwork.java          # パケット登録
@@ -106,9 +113,8 @@ src/main/java/com/example/effortlesslite/
 │   └── SyncModePacket.java      # C→S: ビルドモード同期 (拡張リーチ用)
 │
 └── 📂 server/
-    ├── PlayerBuildData.java     # プレイヤーごとのデータ (Undo/Redoスタック)
-    ├── ServerBuildHandler.java  # 実際のブロック配置・削除・Undo/Redo処理
-    └── ServerEventHandler.java  # ログイン/ログアウト時の後処理
+    ├── PlayerBuildData.java     # プレイヤーごとのデータ (Undo/Redoスタック、拡張リーチ修飾子)
+    └── ServerBuildHandler.java  # 実際のブロック配置・削除・Undo/Redo処理
 ```
 
 ---
@@ -159,14 +165,16 @@ gradlew.bat build
 
 | 項目 | 詳細 |
 | --- | --- |
-| 🎮 **Minecraft** | 1.21.1 |
-| 🔧 **ModLoader** | NeoForge 21.1.172 |
+| 🎮 **Minecraft** | 26.1.2 |
+| 🔧 **ModLoader** | NeoForge 26.1.2.84 |
 | ☕ **Java** | 21 |
 | 🧮 **ブロック座標計算** | `BlockCalculator.java` でモードごとにアルゴリズムを実装 |
 | 🌐 **ネットワーク** | C→S のみの単方向通信 (クライアントで計算 → サーバーで検証・配置/削除) |
 | 🪞 **ミラー** | プレイヤーのブロック座標を中心に対称座標を生成 |
 | ↩️ **Undo/Redo** | 配置・削除どちらも `Map<BlockPos, BlockState>` で統一管理（削除Undoは元のブロック状態を復元） |
 | 🧩 **ブロックの向き** | クライアントがクリックした面 (`Direction`) をパケットでサーバーに送信し、`BlockPlaceContext` に反映 |
+| 📐 **寸法表示** | `DimensionDisplayState.java` でプレビュー中・配置後の寸法を管理し、`HudRenderer.java` で描画（配置後3秒表示・最後の1秒でフェードアウト） |
+| 🎯 **拡張リーチ** | サーバー側で `Attributes.BLOCK_INTERACTION_RANGE` に +27 のモディファイアを適用（バニラ5 + 27 = 32ブロック） |
 
 ---
 

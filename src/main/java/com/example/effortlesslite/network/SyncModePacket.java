@@ -3,11 +3,11 @@ package com.example.effortlesslite.network;
 import com.example.effortlesslite.EffortlessLite;
 import com.example.effortlesslite.build.BuildMode;
 import com.example.effortlesslite.server.PlayerBuildData;
-import io.netty.buffer.ByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -23,10 +23,10 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 public record SyncModePacket(int modeOrdinal) implements CustomPacketPayload {
 
     public static final Type<SyncModePacket> TYPE = new Type<>(
-            ResourceLocation.fromNamespaceAndPath(EffortlessLite.MOD_ID, "sync_mode")
+            Identifier.fromNamespaceAndPath(EffortlessLite.MOD_ID, "sync_mode")
     );
 
-    public static final StreamCodec<ByteBuf, SyncModePacket> STREAM_CODEC = StreamCodec.composite(
+    public static final StreamCodec<FriendlyByteBuf, SyncModePacket> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.INT,
             SyncModePacket::modeOrdinal,
             SyncModePacket::new

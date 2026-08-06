@@ -29,7 +29,7 @@ public class ServerBuildHandler {
         context.enqueueWork(() -> {
             if (!(context.player() instanceof ServerPlayer player))
                 return;
-            ServerLevel level = player.serverLevel();
+            ServerLevel level = (ServerLevel) player.level();
 
             ItemStack heldItem = player.getMainHandItem();
             if (!(heldItem.getItem() instanceof BlockItem blockItem))
@@ -85,7 +85,7 @@ public class ServerBuildHandler {
         context.enqueueWork(() -> {
             if (!(context.player() instanceof ServerPlayer player))
                 return;
-            ServerLevel level = player.serverLevel();
+            ServerLevel level = (ServerLevel) player.level();
 
             List<BlockPos> positions = packet.positions();
 
@@ -115,7 +115,7 @@ public class ServerBuildHandler {
         context.enqueueWork(() -> {
             if (!(context.player() instanceof ServerPlayer player))
                 return;
-            PlayerBuildData.performUndo(player.getUUID(), player.serverLevel());
+            PlayerBuildData.performUndo(player.getUUID(), (ServerLevel) player.level());
         });
     }
 
@@ -126,7 +126,7 @@ public class ServerBuildHandler {
         context.enqueueWork(() -> {
             if (!(context.player() instanceof ServerPlayer player))
                 return;
-            PlayerBuildData.performRedo(player.getUUID(), player.serverLevel());
+            PlayerBuildData.performRedo(player.getUUID(), (ServerLevel) player.level());
         });
     }
 

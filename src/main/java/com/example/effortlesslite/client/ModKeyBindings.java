@@ -1,10 +1,7 @@
 package com.example.effortlesslite.client;
 
-import com.example.effortlesslite.EffortlessLite;
 import net.minecraft.client.KeyMapping;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import org.lwjgl.glfw.GLFW;
 
@@ -18,12 +15,10 @@ import org.lwjgl.glfw.GLFW;
  *  [Y]      : Redo
  *  [Escape] : ビルドキャンセル
  */
-@EventBusSubscriber(modid = EffortlessLite.MOD_ID,
-        bus = EventBusSubscriber.Bus.MOD,
-        value = Dist.CLIENT)
 public class ModKeyBindings {
 
-    public static final String CATEGORY = "key.categories.effortlesslite";
+    public static final KeyMapping.Category CATEGORY =
+            new KeyMapping.Category(Identifier.fromNamespaceAndPath("effortlesslite", "category"));
 
     /** ビルドモードの循環切り替え */
     public static final KeyMapping MODE_TOGGLE = new KeyMapping(
@@ -60,8 +55,8 @@ public class ModKeyBindings {
             CATEGORY
     );
 
-    @SubscribeEvent
-    public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
+    public static void registerAll(RegisterKeyMappingsEvent event) {
+        event.registerCategory(CATEGORY);
         event.register(MODE_TOGGLE);
         event.register(MIRROR_TOGGLE);
         event.register(UNDO);

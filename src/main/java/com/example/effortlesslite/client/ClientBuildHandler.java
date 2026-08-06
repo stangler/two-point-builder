@@ -1,6 +1,5 @@
 package com.example.effortlesslite.client;
 
-import com.example.effortlesslite.EffortlessLite;
 import com.example.effortlesslite.build.BlockCalculator;
 import com.example.effortlesslite.build.BuildMode;
 import com.example.effortlesslite.build.BuildState;
@@ -17,16 +16,12 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.List;
 
-@EventBusSubscriber(modid = EffortlessLite.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
 public class ClientBuildHandler {
 
     public static final double EXTENDED_REACH = 32.0;
@@ -34,7 +29,6 @@ public class ClientBuildHandler {
     /** PreviewRenderer から参照するプレビューブロックリスト */
     public static List<BlockPos> previewBlocks = List.of();
 
-    @SubscribeEvent
     public static void onClientTick(LevelTickEvent.Post event) {
         DimensionDisplayState.INSTANCE.tick();
 
@@ -72,7 +66,6 @@ public class ClientBuildHandler {
         }
     }
 
-    @SubscribeEvent
     public static void onKeyInput(InputEvent.Key event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen != null)
@@ -80,7 +73,7 @@ public class ClientBuildHandler {
 
         if (ModKeyBindings.MODE_TOGGLE.consumeClick()) {
             BuildState.cycleMode();
-            PacketDistributor.sendToServer(new SyncModePacket(BuildState.mode.ordinal()));
+            ClientPacketDistributor.sendToServer(new SyncModePacket(BuildState.mode.ordinal()));
             DimensionDisplayState.INSTANCE.clearPreview();
             sendHudMessage(mc, "§fBuild Mode: §e" + BuildState.mode.getDisplayName());
         }
@@ -91,12 +84,12 @@ public class ClientBuildHandler {
         }
 
         if (ModKeyBindings.UNDO.consumeClick()) {
-            PacketDistributor.sendToServer(new UndoPacket());
+            ClientPacketDistributor.sendToServer(new UndoPacket());
             sendHudMessage(mc, "§eUndo");
         }
 
         if (ModKeyBindings.REDO.consumeClick()) {
-            PacketDistributor.sendToServer(new RedoPacket());
+            ClientPacketDistributor.sendToServer(new RedoPacket());
             sendHudMessage(mc, "§eRedo");
         }
 
@@ -109,7 +102,6 @@ public class ClientBuildHandler {
         }
     }
 
-    @SubscribeEvent
     public static void onInteractionKey(InputEvent.InteractionKeyMappingTriggered event) {
         if (!event.isUseItem() || event.getHand() != InteractionHand.MAIN_HAND)
             return;
@@ -129,7 +121,7 @@ public class ClientBuildHandler {
                 return;
             BlockHitResult blockHit = (BlockHitResult) hit;
             BlockPos targetPos = blockHit.getBlockPos();
-            PacketDistributor.sendToServer(new DeleteBlocksPacket(List.of(targetPos)));
+            ClientPacketDistributor.sendToServer(new DeleteBlocksPacket(List.of(targetPos)));
             DimensionDisplayState.INSTANCE.onPlaced(targetPos, targetPos);
             sendHudMessage(mc, "§c1 ブロックを削除しました");
             return;
@@ -162,7 +154,7 @@ public class ClientBuildHandler {
                 return;
             BlockHitResult blockHit = (BlockHitResult) hit;
             BlockPos targetPos = blockHit.getBlockPos().relative(blockHit.getDirection());
-            PacketDistributor.sendToServer(new PlaceBlocksPacket(List.of(targetPos), blockHit.getDirection()));
+            ClientPacketDistributor.sendToServer(new PlaceBlocksPacket(List.of(targetPos), blockHit.getDirection()));
             DimensionDisplayState.INSTANCE.onPlaced(targetPos, targetPos);
             sendHudMessage(mc, "§a1 ブロックを配置しました");
             return;
@@ -202,7 +194,7 @@ public class ClientBuildHandler {
                 return;
             }
 
-            PacketDistributor.sendToServer(new DeleteBlocksPacket(positions));
+            ClientPacketDistributor.sendToServer(new DeleteBlocksPacket(positions));
             DimensionDisplayState.INSTANCE.onPlaced(BuildState.firstPos, targetPos);
             sendHudMessage(mc, "§c" + positions.size() + " ブロックを削除しました");
 
@@ -230,7 +222,7 @@ public class ClientBuildHandler {
                 return;
             }
 
-            PacketDistributor.sendToServer(new PlaceBlocksPacket(positions, direction));
+            ClientPacketDistributor.sendToServer(new PlaceBlocksPacket(positions, direction));
             DimensionDisplayState.INSTANCE.onPlaced(BuildState.firstPos, targetPos);
             sendHudMessage(mc, "§a" + positions.size() + " ブロックを配置しました");
 
@@ -240,7 +232,12 @@ public class ClientBuildHandler {
 
     private static void sendHudMessage(Minecraft mc, String message) {
         if (mc.player != null) {
-            mc.player.displayClientMessage(Component.literal(message), true);
+            // TODO 未確定: displayClientMessage(Component, boolean) が LocalPlayer から見つからない。
+            // 26.1で action bar 表示APIが Player から Gui 側に移動した可能性が高い。
+            // 手元のIDEで LocalPlayer / Player を「実装を検索」し、旧 displayClientMessage(component, true)
+            // 相当（アクションバー表示）が今どこに行ったか確認して以下を修正すること。
+            // 暫定: Gui#setOverlayMessage が現存する場合はこちらに置き換え。
+            mc.gui.setOverlayMessage(Component.literal(message), false);
         }
     }
 }

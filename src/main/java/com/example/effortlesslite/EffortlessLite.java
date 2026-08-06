@@ -1,41 +1,74 @@
 package com.example.effortlesslite;
 
+import com.example.effortlesslite.client.ClientBuildHandler;
+import com.example.effortlesslite.client.HudRenderer;
+import com.example.effortlesslite.client.ModKeyBindings;
+import com.example.effortlesslite.client.PreviewRenderer;
+import com.example.effortlesslite.network.ModNetwork;
+import com.example.effortlesslite.server.PlayerBuildData;
 import com.mojang.logging.LogUtils;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import org.slf4j.Logger;
 
-/**
- * Effortless Lite - メインModクラス
- *
- * 機能一覧:
- *  - ビルドモード: Normal / Line / Wall / Floor / Cube
- *  - ミラー機能: X軸 / Z軸 / XZ軸
- *  - Undo / Redo (最大20操作)
- *  - 拡張リーチ (32ブロック)
- *  - リアルタイムブロックプレビュー
- *
- * キーバインド (デフォルト):
- *  [G]       : ビルドモード切り替え
- *  [H]       : ミラー軸切り替え
- *  [Z]       : Undo
- *  [Y]       : Redo
- *  [Escape]  : キャンセル
- *
- * 使い方:
- *  1. [G]でモードを選択する
- *  2. 右クリックで始点を設定
- *  3. 右クリックで終点を設定 → ブロック一括配置
- */
-@Mod(EffortlessLite.MOD_ID)
+@Mod("effortlesslite")
 public class EffortlessLite {
 
     public static final String MOD_ID = "effortlesslite";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public EffortlessLite(IEventBus modEventBus, ModContainer modContainer) {
-        // @EventBusSubscriber アノテーションで各クラスが自動登録される
+    public EffortlessLite(IEventBus modEventBus) {
+        modEventBus.addListener(this::registerNetwork);
+        modEventBus.addListener(this::registerKeyMappings);
+
+        NeoForge.EVENT_BUS.addListener(this::onPlayerLogout);
+        NeoForge.EVENT_BUS.addListener(this::onPlayerLogin);
+
+        if (FMLEnvironment.getDist() == Dist.CLIENT) {
+            NeoForge.EVENT_BUS.addListener(ClientBuildHandler::onClientTick);
+            NeoForge.EVENT_BUS.addListener(ClientBuildHandler::onKeyInput);
+            NeoForge.EVENT_BUS.addListener(ClientBuildHandler::onInteractionKey);
+            NeoForge.EVENT_BUS.addListener(PreviewRenderer::onRenderLevel);
+            NeoForge.EVENT_BUS.addListener(HudRenderer::onRenderGuiLayer);
+        }
+
         LOGGER.info("[Effortless Lite] Mod loaded!");
+    }
+
+    private void registerNetwork(final RegisterPayloadHandlersEvent event) {
+        ModNetwork.register(event);
+    }
+
+    private void registerKeyMappings(final RegisterKeyMappingsEvent event) {
+        ModKeyBindings.registerAll(event);
+    }
+
+    private void onPlayerLogout(final PlayerEvent.PlayerLoggedOutEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+
+        var reachAttr = player.getAttribute(Attributes.BLOCK_INTERACTION_RANGE);
+        if (reachAttr != null) {
+            reachAttr.removeModifier(PlayerBuildData.REACH_MODIFIER_ID);
+        }
+
+        PlayerBuildData.onPlayerLogout(player.getUUID());
+        LOGGER.debug("[Effortless Lite] Cleaned up data for: {}", player.getName().getString());
+    }
+
+    private void onPlayerLogin(final PlayerEvent.PlayerLoggedInEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+
+        var reachAttr = player.getAttribute(Attributes.BLOCK_INTERACTION_RANGE);
+        if (reachAttr != null) {
+            reachAttr.removeModifier(PlayerBuildData.REACH_MODIFIER_ID);
+        }
     }
 }

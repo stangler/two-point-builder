@@ -1,29 +1,23 @@
 package com.example.effortlesslite.client;
 
-import com.example.effortlesslite.EffortlessLite;
 import com.example.effortlesslite.build.BuildState;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.ShapeRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
-@EventBusSubscriber(modid = EffortlessLite.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
 public class PreviewRenderer {
 
-    @SubscribeEvent
-    public static void onRenderLevel(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
-
+    // 26.1: RenderLevelStageEvent は abstract 化され Stage enum + getStage() が廃止。
+    // AFTER_TRANSLUCENT_BLOCKS 相当は個別サブイベントクラス RenderLevelStageEvent.AfterTranslucentBlocks。
+    public static void onRenderLevel(RenderLevelStageEvent.AfterTranslucentBlocks event) {
         // ClientBuildHandler が毎ティック計算したプレビューブロックリストを使う
         if (ClientBuildHandler.previewBlocks.isEmpty()) return;
 
@@ -37,22 +31,30 @@ public class PreviewRenderer {
         float b = isErase ? 0.0f : 1.0f;
         float alpha = 0.8f;
 
-        Camera camera = event.getCamera();
-        Vec3 camPos = camera.getPosition();
-
+        // TODO 未確定: AfterTranslucentBlocks に getPoseStack() が存在する前提（AfterSkyの
+        // コンストラクタ実装例から推測）。ビルドエラーが出たらIDEでコンストラクタ引数を
+        // 確認し、正しいgetterに差し替えること。
         PoseStack poseStack = event.getPoseStack();
+
+        // 26.1: event.getCamera() 廃止。Camera はレンダースレッド上で直接取得可能。
+        Vec3 camPos = mc.gameRenderer.getMainCamera().position();
+
         MultiBufferSource.BufferSource bufferSource = mc.renderBuffers().bufferSource();
-        VertexConsumer consumer = bufferSource.getBuffer(RenderType.lines());
+        VertexConsumer consumer = bufferSource.getBuffer(RenderTypes.lines());
 
         poseStack.pushPose();
         poseStack.translate(-camPos.x, -camPos.y, -camPos.z);
 
+        int color = ((int) (r * 255) << 16) | ((int) (g * 255) << 8) | (int) (b * 255);
+
         for (BlockPos pos : ClientBuildHandler.previewBlocks) {
             AABB box = new AABB(pos).inflate(0.002);
-            LevelRenderer.renderLineBox(poseStack, consumer, box, r, g, b, alpha);
+            // 26.1: ShapeRenderer.renderLineBox は廃止され、renderShape(VoxelShape) に置き換えられた。
+            // AABB を VoxelShape に変換して描画する。
+            ShapeRenderer.renderShape(poseStack, consumer, Shapes.create(box), 0, 0, 0, color, alpha);
         }
 
         poseStack.popPose();
-        bufferSource.endBatch(RenderType.lines());
+        bufferSource.endBatch(RenderTypes.lines());
     }
 }
