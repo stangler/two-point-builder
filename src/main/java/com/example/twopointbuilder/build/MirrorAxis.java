@@ -1,4 +1,4 @@
-package com.example.effortlesslite.build;
+package com.example.twopointbuilder.build;
 
 /**
  * Mirror axis enum

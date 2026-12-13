@@ -1,6 +1,6 @@
 [English](README.md) | [日本語](README.ja.md)
 
-# 🏗️ Effortless Lite
+# 🏗️ Two Point Builder
 
 A lightweight building-assistance mod for Minecraft 26.4 / NeoForge, inspired by [Effortless Building](https://www.curseforge.com/minecraft/mc-mods/effortless-building).
 
@@ -17,7 +17,7 @@ A lightweight building-assistance mod for Minecraft 26.4 / NeoForge, inspired by
 
 1. Download and run the **NeoForge 26.4.0.25-beta** installer from the [official NeoForge website](https://neoforged.net/).
 
-2. Place `effortlesslite-1.0.0.jar` in the following folder:
+2. Place `twopointbuilder-1.0.0.jar` in the following folder:
 
    ```
    %appdata%\.minecraft\mods\
@@ -55,7 +55,7 @@ A lightweight building-assistance mod for Minecraft 26.4 / NeoForge, inspired by
 | `Y` | 🔄 Redo (re-applies an undone operation) |
 | `Escape` | ❌ Reset the start point and cancel |
 
-> ⌨️ Key bindings can be changed in the game's "Options > Controls > Effortless Lite".
+> ⌨️ Key bindings can be changed in the game's "Options > Controls > Two Point Builder".
 
 ---
 
@@ -90,8 +90,8 @@ A lightweight building-assistance mod for Minecraft 26.4 / NeoForge, inspired by
 ## 📁 Project Structure
 
 ```
-src/main/java/com/example/effortlesslite/
-├── 📄 EffortlessLite.java          # Main class (network and key binding registration, reach repair and data cleanup on login/logout)
+src/main/java/com/example/twopointbuilder/
+├── 📄 TwoPointBuilder.java          # Main class (network and key binding registration, reach repair and data cleanup on login/logout)
 │
 ├── 📂 build/
 │   ├── BuildMode.java           # Build mode enum (NORMAL/LINE/WALL/FLOOR/CUBE + 5 erase modes)
@@ -138,7 +138,7 @@ gradlew.bat build
 ./gradlew build
 ```
 
-📦 After a successful build, `build/libs/effortlesslite-1.0.0.jar` is generated. Place it in your `.minecraft/mods/` folder.
+📦 After a successful build, `build/libs/twopointbuilder-1.0.0.jar` is generated. Place it in your `.minecraft/mods/` folder.
 
 ### 🚀 Running in development
 

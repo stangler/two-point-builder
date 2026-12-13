@@ -1,8 +1,8 @@
-package com.example.effortlesslite.network;
+package com.example.twopointbuilder.network;
 
-import com.example.effortlesslite.EffortlessLite;
-import com.example.effortlesslite.build.BuildMode;
-import com.example.effortlesslite.server.PlayerBuildData;
+import com.example.twopointbuilder.TwoPointBuilder;
+import com.example.twopointbuilder.build.BuildMode;
+import com.example.twopointbuilder.server.PlayerBuildData;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -23,7 +23,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 public record SyncModePacket(int modeOrdinal) implements CustomPacketPayload {
 
     public static final Type<SyncModePacket> TYPE = new Type<>(
-            Identifier.fromNamespaceAndPath(EffortlessLite.MOD_ID, "sync_mode")
+            Identifier.fromNamespaceAndPath(TwoPointBuilder.MOD_ID, "sync_mode")
     );
 
     public static final StreamCodec<FriendlyByteBuf, SyncModePacket> STREAM_CODEC = StreamCodec.composite(
@@ -61,7 +61,7 @@ public record SyncModePacket(int modeOrdinal) implements CustomPacketPayload {
                 }
             }
 
-            EffortlessLite.LOGGER.debug("[Effortless Lite] Player {} switched to mode: {}",
+            TwoPointBuilder.LOGGER.debug("[Two Point Builder] Player {} switched to mode: {}",
                     player.getName().getString(), mode);
         });
     }

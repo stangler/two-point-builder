@@ -1,4 +1,4 @@
-package com.example.effortlesslite.client;
+package com.example.twopointbuilder.client;
 
 import net.minecraft.core.BlockPos;
 

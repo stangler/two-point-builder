@@ -10,7 +10,7 @@ Minecraft 26.1.2 / NeoForge 26.1.2.84 向けの簡易建築支援Mod。Effortles
 ## ビルド・実行コマンド
 
 ```bash
-./gradlew build       # ビルド → build/libs/effortlesslite-1.0.0.jar
+./gradlew build       # ビルド → build/libs/twopointbuilder-1.0.0.jar
 ./gradlew runClient   # テスト用クライアント起動
 ./gradlew runServer   # テスト用サーバー起動
 ```
@@ -21,7 +21,7 @@ JDK 25必須。Gradle Wrapper 付き（`gradlew` / `gradlew.bat`）。
 
 - ビルドプラグイン: `net.neoforged.gradle.userdev` 7.x（旧 moddev 2.x ではない）
 - `ResourceLocation` → `Identifier` に全置換
-- `@EventBusSubscriber` は廃止 → `EffortlessLite` コンストラクタで `modEventBus.addListener()` / `NeoForge.EVENT_BUS.addListener()` に登録
+- `@EventBusSubscriber` は廃止 → `TwoPointBuilder` コンストラクタで `modEventBus.addListener()` / `NeoForge.EVENT_BUS.addListener()` に登録
 - パケットの `StreamCodec` は `FriendlyByteBuf` を使用（旧 `ByteBuf`）
 - クライアント送信は `ClientPacketDistributor.sendToServer()`（旧 `PacketDistributor`）
 

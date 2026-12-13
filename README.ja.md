@@ -1,6 +1,6 @@
 [English](README.md) | 日本語
 
-# 🏗️ Effortless Lite
+# 🏗️ Two Point Builder
 
 Minecraft 26.4 / NeoForge 向けの簡易建築支援Mod。
 [Effortless Building](https://www.curseforge.com/minecraft/mc-mods/effortless-building) にインスパイアされた軽量版です。
@@ -17,7 +17,7 @@ Minecraft 26.4 / NeoForge 向けの簡易建築支援Mod。
 ### 📝 手順
 
 1. [NeoForge 公式サイト](https://neoforged.net/) から **NeoForge 26.4.0.25-beta** のインストーラーをダウンロードして実行する
-2. `effortlesslite-1.0.0.jar` を以下のフォルダに置く
+2. `twopointbuilder-1.0.0.jar` を以下のフォルダに置く
 
    ```
    %appdata%\.minecraft\mods\
@@ -54,7 +54,7 @@ Minecraft 26.4 / NeoForge 向けの簡易建築支援Mod。
 | `Y` | 🔄 Redo（取り消した操作をやり直す） |
 | `Escape` | ❌ 始点をリセットしてキャンセル |
 
-> ⌨️ キーバインドはゲームの「設定 > コントロール > Effortless Lite」から変更できます。
+> ⌨️ キーバインドはゲームの「設定 > コントロール > Two Point Builder」から変更できます。
 
 ---
 
@@ -90,8 +90,8 @@ Minecraft 26.4 / NeoForge 向けの簡易建築支援Mod。
 ## 📁 プロジェクト構成
 
 ```
-src/main/java/com/example/effortlesslite/
-├── 📄 EffortlessLite.java          # メインクラス（ネットワーク・キーバインド登録、ログイン/ログアウト時のリーチ修復・データクリーンアップ）
+src/main/java/com/example/twopointbuilder/
+├── 📄 TwoPointBuilder.java          # メインクラス（ネットワーク・キーバインド登録、ログイン/ログアウト時のリーチ修復・データクリーンアップ）
 │
 ├── 📂 build/
 │   ├── BuildMode.java           # ビルドモード列挙 (NORMAL/LINE/WALL/FLOOR/CUBE + 削除モード5種)
@@ -138,7 +138,7 @@ gradlew.bat build
 ./gradlew build
 ```
 
-📦 ビルド成功後、`build/libs/effortlesslite-1.0.0.jar` が生成されます。
+📦 ビルド成功後、`build/libs/twopointbuilder-1.0.0.jar` が生成されます。
 これを `.minecraft/mods/` フォルダに置いてください。
 
 ### 🚀 開発時の起動

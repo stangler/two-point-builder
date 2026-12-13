@@ -1,7 +1,7 @@
-package com.example.effortlesslite.client;
+package com.example.twopointbuilder.client;
 
-import com.example.effortlesslite.build.BuildMode;
-import com.example.effortlesslite.build.BuildState;
+import com.example.twopointbuilder.build.BuildMode;
+import com.example.twopointbuilder.build.BuildState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
@@ -11,7 +11,7 @@ import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 public class HudRenderer {
 
     public static void onRegisterHudLayers(RegisterHudLayersEvent event) {
-        event.registerAbove(VanillaHudLayers.HOTBAR, Identifier.fromNamespaceAndPath("effortlesslite", "hud"), graphics -> {
+        event.registerAbove(VanillaHudLayers.HOTBAR, Identifier.fromNamespaceAndPath("twopointbuilder", "hud"), graphics -> {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null) return;
             if (mc.gui.hud.isHidden()) return;
@@ -27,7 +27,7 @@ public class HudRenderer {
                     ? "§c" + mode.getDisplayName()
                     : "§b" + mode.getDisplayName();
             String mirrorText = "§7| Mirror: " + BuildState.mirror.getDisplayName();
-            graphics.text(mc.font, "§f[EL] " + modeText + " " + mirrorText,
+            graphics.text(mc.font, "§f[TPB] " + modeText + " " + mirrorText,
                     x, y, 0xFFFFFFFF, false);
             y += lineHeight;
 

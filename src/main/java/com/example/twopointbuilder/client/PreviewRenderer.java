@@ -1,6 +1,6 @@
-package com.example.effortlesslite.client;
+package com.example.twopointbuilder.client;
 
-import com.example.effortlesslite.build.BuildState;
+import com.example.twopointbuilder.build.BuildState;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;

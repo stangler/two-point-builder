@@ -1,6 +1,6 @@
-package com.example.effortlesslite.server;
+package com.example.twopointbuilder.server;
 
-import com.example.effortlesslite.network.*;
+import com.example.twopointbuilder.network.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;

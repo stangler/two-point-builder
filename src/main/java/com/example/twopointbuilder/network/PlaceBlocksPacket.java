@@ -1,7 +1,7 @@
-package com.example.effortlesslite.network;
+package com.example.twopointbuilder.network;
 
-import com.example.effortlesslite.EffortlessLite;
-import com.example.effortlesslite.server.ServerBuildHandler;
+import com.example.twopointbuilder.TwoPointBuilder;
+import com.example.twopointbuilder.server.ServerBuildHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
@@ -16,7 +16,7 @@ import java.util.List;
 public record PlaceBlocksPacket(List<BlockPos> positions, Direction clickedFace) implements CustomPacketPayload {
 
     public static final Type<PlaceBlocksPacket> TYPE = new Type<>(
-            Identifier.fromNamespaceAndPath(EffortlessLite.MOD_ID, "place_blocks"));
+            Identifier.fromNamespaceAndPath(TwoPointBuilder.MOD_ID, "place_blocks"));
 
     public static final StreamCodec<FriendlyByteBuf, PlaceBlocksPacket> STREAM_CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC.apply(ByteBufCodecs.list()),

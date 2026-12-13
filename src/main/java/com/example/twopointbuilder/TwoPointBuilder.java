@@ -1,11 +1,11 @@
-package com.example.effortlesslite;
+package com.example.twopointbuilder;
 
-import com.example.effortlesslite.client.ClientBuildHandler;
-import com.example.effortlesslite.client.HudRenderer;
-import com.example.effortlesslite.client.ModKeyBindings;
-import com.example.effortlesslite.client.PreviewRenderer;
-import com.example.effortlesslite.network.ModNetwork;
-import com.example.effortlesslite.server.PlayerBuildData;
+import com.example.twopointbuilder.client.ClientBuildHandler;
+import com.example.twopointbuilder.client.HudRenderer;
+import com.example.twopointbuilder.client.ModKeyBindings;
+import com.example.twopointbuilder.client.PreviewRenderer;
+import com.example.twopointbuilder.network.ModNetwork;
+import com.example.twopointbuilder.server.PlayerBuildData;
 import com.mojang.logging.LogUtils;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -20,13 +20,13 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import org.slf4j.Logger;
 
-@Mod("effortlesslite")
-public class EffortlessLite {
+@Mod("twopointbuilder")
+public class TwoPointBuilder {
 
-    public static final String MOD_ID = "effortlesslite";
+    public static final String MOD_ID = "twopointbuilder";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public EffortlessLite(IEventBus modEventBus) {
+    public TwoPointBuilder(IEventBus modEventBus) {
         modEventBus.addListener(this::registerNetwork);
         modEventBus.addListener(this::registerKeyMappings);
         modEventBus.addListener(HudRenderer::onRegisterHudLayers);
@@ -41,7 +41,7 @@ public class EffortlessLite {
             NeoForge.EVENT_BUS.addListener(PreviewRenderer::onSubmitCustomGeometry);
         }
 
-        LOGGER.info("[Effortless Lite] Mod loaded!");
+        LOGGER.info("[Two Point Builder] Mod loaded!");
     }
 
     private void registerNetwork(final RegisterPayloadHandlersEvent event) {
@@ -61,7 +61,7 @@ public class EffortlessLite {
         }
 
         PlayerBuildData.onPlayerLogout(player.getUUID());
-        LOGGER.debug("[Effortless Lite] Cleaned up data for: {}", player.getName().getString());
+        LOGGER.debug("[Two Point Builder] Cleaned up data for: {}", player.getName().getString());
     }
 
     private void onPlayerLogin(final PlayerEvent.PlayerLoggedInEvent event) {

@@ -1,13 +1,13 @@
-package com.example.effortlesslite.client;
+package com.example.twopointbuilder.client;
 
-import com.example.effortlesslite.build.BlockCalculator;
-import com.example.effortlesslite.build.BuildMode;
-import com.example.effortlesslite.build.BuildState;
-import com.example.effortlesslite.network.DeleteBlocksPacket;
-import com.example.effortlesslite.network.PlaceBlocksPacket;
-import com.example.effortlesslite.network.RedoPacket;
-import com.example.effortlesslite.network.SyncModePacket;
-import com.example.effortlesslite.network.UndoPacket;
+import com.example.twopointbuilder.build.BlockCalculator;
+import com.example.twopointbuilder.build.BuildMode;
+import com.example.twopointbuilder.build.BuildState;
+import com.example.twopointbuilder.network.DeleteBlocksPacket;
+import com.example.twopointbuilder.network.PlaceBlocksPacket;
+import com.example.twopointbuilder.network.RedoPacket;
+import com.example.twopointbuilder.network.SyncModePacket;
+import com.example.twopointbuilder.network.UndoPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

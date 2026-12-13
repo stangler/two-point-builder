@@ -1,4 +1,4 @@
-package com.example.effortlesslite.build;
+package com.example.twopointbuilder.build;
 
 import net.minecraft.core.BlockPos;
 
@@ -44,12 +44,12 @@ public class BuildState {
     /** Builds the status string shown on the HUD */
     public static String getStatusText() {
         if (mode == BuildMode.NORMAL) {
-            return "§7[Effortless Lite] §fNormal Mode";
+            return "§7[Two Point Builder] §fNormal Mode";
         }
         String mirrorStr = mirror == MirrorAxis.NONE ? "" : " §e| Mirror: " + mirror.getDisplayName();
         String posStr = isFirstPositionSet()
                 ? " §a| Start: " + firstPos.toShortString() + " → §bRight-click to set the end point"
                 : " §7| §bRight-click to set the start point";
-        return "§7[Effortless Lite] §f" + mode.getDisplayName() + mirrorStr + posStr;
+        return "§7[Two Point Builder] §f" + mode.getDisplayName() + mirrorStr + posStr;
     }
 }

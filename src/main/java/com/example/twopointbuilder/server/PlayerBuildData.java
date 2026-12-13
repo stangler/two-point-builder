@@ -1,6 +1,6 @@
-package com.example.effortlesslite.server;
+package com.example.twopointbuilder.server;
 
-import com.example.effortlesslite.build.BuildMode;
+import com.example.twopointbuilder.build.BuildMode;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -26,7 +26,7 @@ public class PlayerBuildData {
 
     /** Extended reach modifier ID */
     public static final Identifier REACH_MODIFIER_ID =
-            Identifier.fromNamespaceAndPath("effortlesslite", "extended_reach");
+            Identifier.fromNamespaceAndPath("TwoPointBuilder", "extended_reach");
 
     /** Distance added by extended reach (vanilla default 5 + 27 = 32 blocks) */
     public static final double EXTENDED_REACH_BONUS = 27.0;

@@ -1,6 +1,6 @@
-package com.example.effortlesslite.network;
+package com.example.twopointbuilder.network;
 
-import com.example.effortlesslite.server.ServerBuildHandler;
+import com.example.twopointbuilder.server.ServerBuildHandler;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
