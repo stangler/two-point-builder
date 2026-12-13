@@ -1,134 +1,136 @@
+[English](README.md) | [日本語](README.ja.md)
+
 # 🏗️ Effortless Lite
 
-Minecraft 26.1.2 / NeoForge 向けの簡易建築支援Mod。
-[Effortless Building](https://www.curseforge.com/minecraft/mc-mods/effortless-building) にインスパイアされた軽量版です。
+A lightweight building-assistance mod for Minecraft 26.1.2 / NeoForge, inspired by [Effortless Building](https://www.curseforge.com/minecraft/mc-mods/effortless-building).
 
 ---
 
-## 📥 インストール方法
+## 📥 Installation
 
-### 📋 必要なもの
+### 📋 Requirements
 
-- **Minecraft Java Edition 26.4**
-- **NeoForge 26.4.0.25-beta**
+- **Minecraft Java Edition 26.1.2**
+- **NeoForge 26.1.2.84**
 
-### 📝 手順
+### 📝 Steps
 
-1. [NeoForge 公式サイト](https://neoforged.net/) から **NeoForge 26.4.0.25-beta** のインストーラーをダウンロードして実行する
-2. `effortlesslite-1.0.0.jar` を以下のフォルダに置く
+1. Download and run the **NeoForge 26.1.2.84** installer from the [official NeoForge website](https://neoforged.net/).
+
+2. Place `effortlesslite-1.0.0.jar` in the following folder:
 
    ```
    %appdata%\.minecraft\mods\
    ```
-3. Minecraft Launcher で **NeoForge 26.1.2** プロファイルを選択して起動する
+
+3. Select the **NeoForge 26.1.2** profile in the Minecraft Launcher and start the game.
 
 ---
 
-## ✨ 機能一覧
+## ✨ Features
 
-| 機能 | 説明 |
+| Feature | Description |
 | --- | --- |
-| **📏 Line** | 始点と終点を結ぶ直線にブロックを配置 |
-| **🧱 Wall** | 始点と終点の間に垂直な壁を配置 |
-| **🏢 Floor** | 始点と終点で囲まれた水平な床を配置 |
-| **📦 Cube** | 始点と終点のバウンディングボックス全体を埋める |
-| **🗑️ 削除モード** | 上記モードと同じ範囲指定でブロックを一括削除（赤いアウトラインでプレビュー） |
-| **🪞 ミラー** | プレイヤー位置を中心に X軸 / Z軸 / XZ軸 対称配置 |
-| **↩️ Undo/Redo** | 配置・削除どちらも取り消し・やり直し可能（最大20操作）。ドアの上半分など複数ブロックで構成されるブロックも正しく取り消し |
-| **🎯 拡張リーチ** | 最大32ブロック先にブロックを配置・削除可能 |
-| **🧩 特殊ブロック対応** | ドア・階段・ガラスペイン・エンドロッドなど向きや形状が変わるブロックも、クリックした面とプレイヤーの向きを反映して正しく配置 |
-| **👁️ プレビュー** | 配置予定ブロックをシアン色、削除予定ブロックを赤色のアウトラインで可視化 |
-| **📐 寸法表示** | プレビュー中・配置後に選択範囲の寸法（X×Y×Z）と合計ブロック数をHUDに表示（配置後は3秒間表示され、最後の1秒でフェードアウト） |
+| **📏 Line** | Places blocks along a straight line between the start and end points |
+| **🧱 Wall** | Places a vertical wall between the start and end points |
+| **🏢 Floor** | Places a horizontal floor enclosed by the start and end points |
+| **📦 Cube** | Fills the entire bounding box between the start and end points |
+| **🗑️ Erase mode** | Removes blocks in bulk using the same area selection as the modes above (previewed with a red outline) |
+| **🪞 Mirror** | Places blocks symmetrically around the player's position on the X axis, Z axis, or both (XZ) |
+| **↩️ Undo/Redo** | Undo and redo both placing and erasing (up to 20 operations). Multi-block structures such as the upper half of a door are restored correctly |
+| **🎯 Extended reach** | Place and remove blocks up to 32 blocks away |
+| **🧩 Special block support** | Blocks whose orientation or shape varies, such as doors, stairs, glass panes, and end rods, are placed correctly based on the clicked face and the player's facing direction |
+| **👁️ Preview** | Blocks to be placed are outlined in cyan, and blocks to be removed in red |
+| **📐 Dimension display** | Shows the selection size (X×Y×Z) and total block count on the HUD during preview and after placement (shown for 3 seconds after placement, fading out during the last second) |
 
 ---
 
-## ⌨️ キーバインド
+## ⌨️ Key Bindings
 
-| キー | 操作 |
+| Key | Action |
 | --- | --- |
-| `G` | 🔄 ビルドモードを切り替え (Normal → Line → Wall → Floor → Cube → 削除: Normal → 削除: Line → ...) |
-| `H` | 🪞 ミラー軸を切り替え (None → X → Z → XZ → ...) |
-| `Z` | ↩️ Undo（直前の配置・削除を取り消す） |
-| `Y` | 🔄 Redo（取り消した操作をやり直す） |
-| `Escape` | ❌ 始点をリセットしてキャンセル |
+| `G` | 🔄 Cycle build mode (Normal → Line → Wall → Floor → Cube → Erase: Normal → Erase: Line → ...) |
+| `H` | 🪞 Cycle mirror axis (None → X → Z → XZ → ...) |
+| `Z` | ↩️ Undo (reverts the last placement or removal) |
+| `Y` | 🔄 Redo (re-applies an undone operation) |
+| `Escape` | ❌ Reset the start point and cancel |
 
-> ⌨️ キーバインドはゲームの「設定 > コントロール > Effortless Lite」から変更できます。
-
----
-
-## 🪄 使い方
-
-### 🧱 ブロックを配置する
-
-1. **[G]** キーでビルドモードを選ぶ（例: Wall）
-2. 🖐️ 手にブロックを持つ
-3. 🟦 壁の**始点**を右クリック → 画面にシアン色のアウトラインが表示される
-4. 🟦 壁の**終点**を右クリック → ブロックが一括配置される
-5. 🪞 ミラーを使う場合は **[H]** で軸を設定してから上記を行う
-
-> **Normal モード**の場合は1クリックで即座に1ブロック配置されます。
-
-### 🗑️ ブロックを削除する
-
-1. **[G]** キーを何度か押して削除モードに切り替える（HUDに赤文字で「削除: Cube」等と表示される）
-2. 🟥 削除したい範囲の**始点**を右クリック → 赤いアウトラインが表示される
-3. 🟥 範囲の**終点**を右クリック → 範囲内のブロックが一括削除される
-
-> **削除: Normal モード**の場合は1クリックで即座に1ブロック削除されます。
-> 削除した操作も **[Z]** キーで Undo できます。
-
-### 📐 寸法表示
-
-- プレビュー中は選択範囲の寸法（例: `5 × 3 × 2 ブロック`）と合計ブロック数がHUDに表示されます
-- 配置・削除確定後も3秒間表示が継続され、最後の1秒でフェードアウトします
-- 1軸のみの場合は `5 ブロック`、2軸の場合は `5ブロック × 3ブロック` のように省略表示されます
+> ⌨️ Key bindings can be changed in the game's "Options > Controls > Effortless Lite".
 
 ---
 
-## 📁 プロジェクト構成
+## 🪄 Usage
+
+### 🧱 Placing blocks
+
+1. Press **[G]** to choose a build mode (e.g., Wall).
+2. 🖐️ Hold a block in your hand.
+3. 🟦 Right-click the **start point** of the wall → a cyan outline appears on screen.
+4. 🟦 Right-click the **end point** of the wall → the blocks are placed all at once.
+5. 🪞 To use mirroring, set the axis with **[H]** before the steps above.
+
+> In **Normal mode**, a single click immediately places one block.
+
+### 🗑️ Removing blocks
+
+1. Press **[G]** repeatedly to switch to an erase mode (the HUD shows red text such as "Erase: Cube").
+2. 🟥 Right-click the **start point** of the area you want to remove → a red outline appears.
+3. 🟥 Right-click the **end point** of the area → all blocks in the area are removed at once.
+
+> In **Erase: Normal mode**, a single click immediately removes one block. Removals can also be undone with **[Z]**.
+
+### 📐 Dimension display
+
+- During preview, the HUD shows the selection size (e.g., `5 × 3 × 2 blocks`) and the total block count.
+- After a placement or removal is confirmed, the display stays for 3 seconds and fades out during the last second.
+- With a single axis it is abbreviated as `5 blocks`; with two axes, as `5 blocks × 3 blocks`.
+
+---
+
+## 📁 Project Structure
 
 ```
 src/main/java/com/example/effortlesslite/
-├── 📄 EffortlessLite.java          # メインクラス（ネットワーク・キーバインド登録、ログイン/ログアウト時のリーチ修復・データクリーンアップ）
+├── 📄 EffortlessLite.java          # Main class (network and key binding registration, reach repair and data cleanup on login/logout)
 │
 ├── 📂 build/
-│   ├── BuildMode.java           # ビルドモード列挙 (NORMAL/LINE/WALL/FLOOR/CUBE + 削除モード5種)
-│   ├── MirrorAxis.java          # ミラー軸列挙 (NONE/X/Z/XZ)
-│   ├── BuildState.java          # クライアント側状態管理 (始点・モード)
-│   └── BlockCalculator.java     # ブロック座標計算ロジック (コアアルゴリズム、最大512ブロック)
+│   ├── BuildMode.java           # Build mode enum (NORMAL/LINE/WALL/FLOOR/CUBE + 5 erase modes)
+│   ├── MirrorAxis.java          # Mirror axis enum (NONE/X/Z/XZ)
+│   ├── BuildState.java          # Client-side state management (start point, mode)
+│   └── BlockCalculator.java     # Block coordinate calculation logic (core algorithm, up to 512 blocks)
 │
 ├── 📂 client/
-│   ├── ModKeyBindings.java      # キーバインド定義・登録
-│   ├── ClientBuildHandler.java  # キー入力・右クリックの処理、プレビュー計算
-│   ├── DimensionDisplayState.java # 寸法表示の状態管理（プレビュー中・配置後のタイマー・フェードアウト）
-│   ├── PreviewRenderer.java     # ゴーストブロックのアウトライン描画（配置=シアン・削除=赤）
-│   └── HudRenderer.java         # 画面左上のHUD表示（モード・ミラー・操作ヒント・寸法・合計ブロック数）
+│   ├── ModKeyBindings.java      # Key binding definitions and registration
+│   ├── ClientBuildHandler.java  # Key input and right-click handling, preview calculation
+│   ├── DimensionDisplayState.java # Dimension display state (during preview, post-placement timer, fade-out)
+│   ├── PreviewRenderer.java     # Ghost block outline rendering (place = cyan, erase = red)
+│   └── HudRenderer.java         # Top-left HUD (mode, mirror, controls hint, dimensions, total block count)
 │
 ├── 📂 network/
-│   ├── ModNetwork.java          # パケット登録
-│   ├── PlaceBlocksPacket.java   # C→S: ブロック配置リスト・クリック面送信
-│   ├── DeleteBlocksPacket.java  # C→S: ブロック削除リスト送信
-│   ├── UndoPacket.java          # C→S: Undo要求
-│   ├── RedoPacket.java          # C→S: Redo要求
-│   └── SyncModePacket.java      # C→S: ビルドモード同期 (拡張リーチ用)
+│   ├── ModNetwork.java          # Packet registration
+│   ├── PlaceBlocksPacket.java   # C→S: sends the block placement list and clicked face
+│   ├── DeleteBlocksPacket.java  # C→S: sends the block removal list
+│   ├── UndoPacket.java          # C→S: undo request
+│   ├── RedoPacket.java          # C→S: redo request
+│   └── SyncModePacket.java      # C→S: build mode sync (for extended reach)
 │
 └── 📂 server/
-    ├── PlayerBuildData.java     # プレイヤーごとのデータ (Undo/Redoスタック、拡張リーチ修飾子)
-    └── ServerBuildHandler.java  # 実際のブロック配置・削除・Undo/Redo処理
+    ├── PlayerBuildData.java     # Per-player data (undo/redo stacks, extended reach modifier)
+    └── ServerBuildHandler.java  # Actual block placement, removal, and undo/redo handling
 ```
 
 ---
 
-## 🛠️ ビルド方法
+## 🛠️ Building
 
-### 📋 必要なもの
+### 📋 Requirements
 
-- **JDK 25**
-- 🌐 インターネット接続 (Gradle が NeoForge をダウンロード)
+- **JDK 21**
+- 🌐 Internet connection (Gradle downloads NeoForge)
 
-### ⚙️ コマンド
+### ⚙️ Commands
 
-```bash
+```
 # Windows
 gradlew.bat build
 
@@ -136,59 +138,58 @@ gradlew.bat build
 ./gradlew build
 ```
 
-📦 ビルド成功後、`build/libs/effortlesslite-1.0.0.jar` が生成されます。
-これを `.minecraft/mods/` フォルダに置いてください。
+📦 After a successful build, `build/libs/effortlesslite-1.0.0.jar` is generated. Place it in your `.minecraft/mods/` folder.
 
-### 🚀 開発時の起動
+### 🚀 Running in development
 
-```bash
-# クライアント起動 (ゲームが立ち上がる)
+```
+# Launch the client (starts the game)
 ./gradlew runClient
 
-# サーバー起動
+# Launch the server
 ./gradlew runServer
 ```
 
 ---
 
-## ⚠️ 制限事項
+## ⚠️ Limitations
 
-| 項目 | 制限値 |
+| Item | Limit |
 | --- | --- |
-| 📦 一度に配置・削除できるブロック数 | 最大 512 ブロック |
-| 📜 Undo/Redo 履歴数 | 最大 20 操作 |
-| 🎯 拡張リーチ距離 | 最大 32 ブロック |
+| 📦 Blocks placed or removed at once | Up to 512 blocks |
+| 📜 Undo/Redo history | Up to 20 operations |
+| 🎯 Extended reach distance | Up to 32 blocks |
 
 ---
 
-## ⚙️ 技術仕様
+## ⚙️ Technical Details
 
-| 項目 | 詳細 |
+| Item | Details |
 | --- | --- |
-| 🎮 **Minecraft** | 26.4 |
-| 🔧 **ModLoader** | NeoForge 26.4.0.25-beta |
-| ☕ **Java** | 25 |
-| 🧮 **ブロック座標計算** | `BlockCalculator.java` でモードごとにアルゴリズムを実装 |
-| 🌐 **ネットワーク** | C→S のみの単方向通信 (クライアントで計算 → サーバーで検証・配置/削除) |
-| 🪞 **ミラー** | プレイヤーのブロック座標を中心に対称座標を生成 |
-| ↩️ **Undo/Redo** | 配置・削除どちらも `Map<BlockPos, BlockState>` で統一管理（削除Undoは元のブロック状態を復元） |
-| 🧩 **ブロックの向き** | クライアントがクリックした面 (`Direction`) をパケットでサーバーに送信し、`BlockPlaceContext` に反映 |
-| 📐 **寸法表示** | `DimensionDisplayState.java` でプレビュー中・配置後の寸法を管理し、`HudRenderer.java` で描画（配置後3秒表示・最後の1秒でフェードアウト） |
-| 🎯 **拡張リーチ** | サーバー側で `Attributes.BLOCK_INTERACTION_RANGE` に +27 のモディファイアを適用（バニラ5 + 27 = 32ブロック） |
+| 🎮 **Minecraft** | 26.1.2 |
+| 🔧 **Mod loader** | NeoForge 26.1.2.84 |
+| ☕ **Java** | 21 |
+| 🧮 **Block coordinate calculation** | Per-mode algorithms implemented in `BlockCalculator.java` |
+| 🌐 **Networking** | One-way C→S communication only (calculated on the client → validated and placed/removed on the server) |
+| 🪞 **Mirror** | Generates symmetric coordinates around the player's block position |
+| ↩️ **Undo/Redo** | Placement and removal are managed uniformly with `Map<BlockPos, BlockState>` (undoing a removal restores the original block state) |
+| 🧩 **Block orientation** | The client sends the clicked face (`Direction`) to the server in the packet, and it is applied to `BlockPlaceContext` |
+| 📐 **Dimension display** | `DimensionDisplayState.java` manages dimensions during preview and after placement, and `HudRenderer.java` renders them (shown for 3 seconds after placement, fading out during the last second) |
+| 🎯 **Extended reach** | The server applies a +27 modifier to `Attributes.BLOCK_INTERACTION_RANGE` (vanilla 5 + 27 = 32 blocks) |
 
 ---
 
-## 🔧 拡張のヒント
+## 🔧 Extension Tips
 
-### ➕ 新しいビルドモードを追加する
+### ➕ Adding a new build mode
 
-1. `BuildMode.java` に新しい列挙値を追加（削除モードも必要なら `ERASE_` プレフィックスで対応するものも追加）
-2. `BlockCalculator.java` の `calculate()` のswitch文にケースを追加
-3. 計算メソッドを実装する
+1. Add a new enum value to `BuildMode.java` (if an erase variant is also needed, add the matching one with the `ERASE_` prefix).
+2. Add a case to the `switch` statement in `calculate()` in `BlockCalculator.java`.
+3. Implement the calculation method.
 
-### ⭕ Circle (円) モードの例
+### ⭕ Example: Circle mode
 
-```java
+```
 private static void calculateCircle(List<BlockPos> positions, BlockPos center, int radius) {
     int y = center.getY();
     for (double angle = 0; angle < 360; angle += 1.0) {
@@ -199,3 +200,4 @@ private static void calculateCircle(List<BlockPos> positions, BlockPos center, i
         if (!positions.contains(pos)) positions.add(pos);
     }
 }
+```
