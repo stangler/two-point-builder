@@ -2,7 +2,7 @@
 
 # 🏗️ Effortless Lite
 
-A lightweight building-assistance mod for Minecraft 26.1.2 / NeoForge, inspired by [Effortless Building](https://www.curseforge.com/minecraft/mc-mods/effortless-building).
+A lightweight building-assistance mod for Minecraft 26.4 / NeoForge, inspired by [Effortless Building](https://www.curseforge.com/minecraft/mc-mods/effortless-building).
 
 ---
 
@@ -10,12 +10,12 @@ A lightweight building-assistance mod for Minecraft 26.1.2 / NeoForge, inspired 
 
 ### 📋 Requirements
 
-- **Minecraft Java Edition 26.1.2**
-- **NeoForge 26.1.2.84**
+- **Minecraft Java Edition 26.4**
+- **NeoForge 26.4.0.25-beta**
 
 ### 📝 Steps
 
-1. Download and run the **NeoForge 26.1.2.84** installer from the [official NeoForge website](https://neoforged.net/).
+1. Download and run the **NeoForge 26.4.0.25-beta** installer from the [official NeoForge website](https://neoforged.net/).
 
 2. Place `effortlesslite-1.0.0.jar` in the following folder:
 
@@ -23,7 +23,7 @@ A lightweight building-assistance mod for Minecraft 26.1.2 / NeoForge, inspired 
    %appdata%\.minecraft\mods\
    ```
 
-3. Select the **NeoForge 26.1.2** profile in the Minecraft Launcher and start the game.
+3. Select the **NeoForge 26.4.0.25-beta** profile in the Minecraft Launcher and start the game.
 
 ---
 
@@ -125,7 +125,7 @@ src/main/java/com/example/effortlesslite/
 
 ### 📋 Requirements
 
-- **JDK 21**
+- **JDK 25**
 - 🌐 Internet connection (Gradle downloads NeoForge)
 
 ### ⚙️ Commands
@@ -166,9 +166,9 @@ gradlew.bat build
 
 | Item | Details |
 | --- | --- |
-| 🎮 **Minecraft** | 26.1.2 |
-| 🔧 **Mod loader** | NeoForge 26.1.2.84 |
-| ☕ **Java** | 21 |
+| 🎮 **Minecraft** | 26.4 |
+| 🔧 **Mod loader** | NeoForge 26.4.0.25-beta |
+| ☕ **Java** | 25 |
 | 🧮 **Block coordinate calculation** | Per-mode algorithms implemented in `BlockCalculator.java` |
 | 🌐 **Networking** | One-way C→S communication only (calculated on the client → validated and placed/removed on the server) |
 | 🪞 **Mirror** | Generates symmetric coordinates around the player's block position |

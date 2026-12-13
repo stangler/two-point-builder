@@ -2,7 +2,7 @@
 
 # 🏗️ Effortless Lite
 
-Minecraft 26.1.2 / NeoForge 向けの簡易建築支援Mod。
+Minecraft 26.4 / NeoForge 向けの簡易建築支援Mod。
 [Effortless Building](https://www.curseforge.com/minecraft/mc-mods/effortless-building) にインスパイアされた軽量版です。
 
 ---
@@ -22,7 +22,7 @@ Minecraft 26.1.2 / NeoForge 向けの簡易建築支援Mod。
    ```
    %appdata%\.minecraft\mods\
    ```
-3. Minecraft Launcher で **NeoForge 26.1.2** プロファイルを選択して起動する
+3. Minecraft Launcher で **NeoForge 26.4.0.25-beta** プロファイルを選択して起動する
 
 ---
 
