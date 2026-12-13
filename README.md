@@ -9,12 +9,12 @@ Minecraft 26.1.2 / NeoForge 向けの簡易建築支援Mod。
 
 ### 📋 必要なもの
 
-- **Minecraft Java Edition 26.1.2**
-- **NeoForge 26.1.2.84**
+- **Minecraft Java Edition 26.4**
+- **NeoForge 26.4.0.25-beta**
 
 ### 📝 手順
 
-1. [NeoForge 公式サイト](https://neoforged.net/) から **NeoForge 26.1.2.84** のインストーラーをダウンロードして実行する
+1. [NeoForge 公式サイト](https://neoforged.net/) から **NeoForge 26.4.0.25-beta** のインストーラーをダウンロードして実行する
 2. `effortlesslite-1.0.0.jar` を以下のフォルダに置く
 
    ```
@@ -123,7 +123,7 @@ src/main/java/com/example/effortlesslite/
 
 ### 📋 必要なもの
 
-- **JDK 21**
+- **JDK 25**
 - 🌐 インターネット接続 (Gradle が NeoForge をダウンロード)
 
 ### ⚙️ コマンド
@@ -165,9 +165,9 @@ gradlew.bat build
 
 | 項目 | 詳細 |
 | --- | --- |
-| 🎮 **Minecraft** | 26.1.2 |
-| 🔧 **ModLoader** | NeoForge 26.1.2.84 |
-| ☕ **Java** | 21 |
+| 🎮 **Minecraft** | 26.4 |
+| 🔧 **ModLoader** | NeoForge 26.4.0.25-beta |
+| ☕ **Java** | 25 |
 | 🧮 **ブロック座標計算** | `BlockCalculator.java` でモードごとにアルゴリズムを実装 |
 | 🌐 **ネットワーク** | C→S のみの単方向通信 (クライアントで計算 → サーバーで検証・配置/削除) |
 | 🪞 **ミラー** | プレイヤーのブロック座標を中心に対称座標を生成 |

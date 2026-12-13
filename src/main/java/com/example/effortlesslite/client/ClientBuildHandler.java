@@ -33,7 +33,7 @@ public class ClientBuildHandler {
         DimensionDisplayState.INSTANCE.tick();
 
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.screen != null) {
+        if (mc.player == null || mc.gui.screen() != null) {
             previewBlocks = List.of();
             return;
         }
@@ -68,7 +68,7 @@ public class ClientBuildHandler {
 
     public static void onKeyInput(InputEvent.Key event) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.screen != null)
+        if (mc.player == null || mc.gui.screen() != null)
             return;
 
         if (ModKeyBindings.MODE_TOGGLE.consumeClick()) {
@@ -232,12 +232,7 @@ public class ClientBuildHandler {
 
     private static void sendHudMessage(Minecraft mc, String message) {
         if (mc.player != null) {
-            // TODO 未確定: displayClientMessage(Component, boolean) が LocalPlayer から見つからない。
-            // 26.1で action bar 表示APIが Player から Gui 側に移動した可能性が高い。
-            // 手元のIDEで LocalPlayer / Player を「実装を検索」し、旧 displayClientMessage(component, true)
-            // 相当（アクションバー表示）が今どこに行ったか確認して以下を修正すること。
-            // 暫定: Gui#setOverlayMessage が現存する場合はこちらに置き換え。
-            mc.gui.setOverlayMessage(Component.literal(message), false);
+            mc.gui.hud.setOverlayMessage(Component.literal(message), false);
         }
     }
 }

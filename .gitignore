@@ -27,3 +27,10 @@ Thumbs.db
 # ─── ログ ──────────────────────────────────────────────
 *.log
 logs/
+
+# Development artifacts
+net/
+run/
+runs/
+build-log*.txt
+.gradle/
