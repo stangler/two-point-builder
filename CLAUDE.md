@@ -68,3 +68,8 @@ JDK 25必須。Gradle Wrapper 付き（`gradlew` / `gradlew.bat`）。
 1. `BuildMode.java` に enum 値追加（削除版も `ERASE_*` で）
 2. `BlockCalculator.calculate()` のswitchに追記
 3. 専用計算メソッドを実装（`calculateXxx` パターンに従う）
+## コミットメッセージ
+
+- コミットメッセージは英語で書く
+- Conventional Commits 形式のプレフィックスを付ける（feat: / fix: / docs: / refactor: / chore: など）
+- 1行目は命令形・50文字程度まで（例: `fix: restore preview rendering for NeoForge 26.4`）
