@@ -5,43 +5,43 @@ import net.minecraft.core.BlockPos;
 import javax.annotation.Nullable;
 
 /**
- * クライアント側のビルド状態を保持するクラス
- * シングルトン的に static フィールドで管理する
+ * Holds the client-side build state
+ * Managed as static fields, singleton-style
  */
 public class BuildState {
 
-    /** 現在のビルドモード */
+    /** Current build mode */
     public static BuildMode mode = BuildMode.NORMAL;
 
-    /** 現在のミラー軸 */
+    /** Current mirror axis */
     public static MirrorAxis mirror = MirrorAxis.NONE;
 
-    /** 始点 (null = まだ設定されていない) */
+    /** Start point (null = not set yet) */
     @Nullable
     public static BlockPos firstPos = null;
 
-    /** 始点が設定済みかどうか */
+    /** Whether the start point has been set */
     public static boolean isFirstPositionSet() {
         return firstPos != null;
     }
 
-    /** 始点をリセット (モード中断時) */
+    /** Resets the start point (when a mode is interrupted) */
     public static void reset() {
         firstPos = null;
     }
 
-    /** ビルドモードを次のモードに切り替える */
+    /** Switches to the next build mode */
     public static void cycleMode() {
         mode = mode.next();
-        reset(); // 始点もリセット
+        reset(); // Also reset the start point
     }
 
-    /** ミラー軸を次の軸に切り替える */
+    /** Switches to the next mirror axis */
     public static void cycleMirror() {
         mirror = mirror.next();
     }
 
-    /** HUDに表示するステータス文字列を生成する */
+    /** Builds the status string shown on the HUD */
     public static String getStatusText() {
         if (mode == BuildMode.NORMAL) {
             return "§7[Effortless Lite] §fNormal Mode";

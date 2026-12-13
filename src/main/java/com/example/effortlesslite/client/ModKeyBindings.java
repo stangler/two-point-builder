@@ -6,49 +6,49 @@ import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 
 /**
- * キーバインドの定義と登録
+ * Key binding definitions and registration
  *
- * デフォルトキー:
- *  [G]      : ビルドモード切り替え
- *  [H]      : ミラー軸切り替え
+ * Default keys:
+ *  [G]      : Cycle build mode
+ *  [H]      : Cycle mirror axis
  *  [Z]      : Undo
  *  [Y]      : Redo
- *  [Escape] : ビルドキャンセル
+ *  [Escape] : Cancel build
  */
 public class ModKeyBindings {
 
     public static final KeyMapping.Category CATEGORY =
             new KeyMapping.Category(Identifier.fromNamespaceAndPath("effortlesslite", "category"));
 
-    /** ビルドモードの循環切り替え */
+    /** Cycles the build mode */
     public static final KeyMapping MODE_TOGGLE = new KeyMapping(
             "key.effortlesslite.mode_toggle",
             InputConstants.KEY_G,
             CATEGORY
     );
 
-    /** ミラー軸の循環切り替え */
+    /** Cycles the mirror axis */
     public static final KeyMapping MIRROR_TOGGLE = new KeyMapping(
             "key.effortlesslite.mirror_toggle",
             InputConstants.KEY_H,
             CATEGORY
     );
 
-    /** Undo (直前の配置を取り消す) */
+    /** Undo (reverts the last placement) */
     public static final KeyMapping UNDO = new KeyMapping(
             "key.effortlesslite.undo",
             InputConstants.KEY_Z,
             CATEGORY
     );
 
-    /** Redo (取り消した配置をやり直す) */
+    /** Redo (re-applies an undone placement) */
     public static final KeyMapping REDO = new KeyMapping(
             "key.effortlesslite.redo",
             InputConstants.KEY_Y,
             CATEGORY
     );
 
-    /** 始点をリセットしてビルドをキャンセルする */
+    /** Resets the start point and cancels the build */
     public static final KeyMapping CANCEL = new KeyMapping(
             "key.effortlesslite.cancel",
             InputConstants.KEY_ESCAPE,

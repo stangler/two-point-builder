@@ -9,13 +9,13 @@ public class ModNetwork {
     public static void register(final RegisterPayloadHandlersEvent event) {
         final PayloadRegistrar registrar = event.registrar("1");
 
-        // ブロック配置
+        // Place blocks
         registrar.playToServer(
                 PlaceBlocksPacket.TYPE,
                 PlaceBlocksPacket.STREAM_CODEC,
                 (packet, ctx) -> packet.handle(ctx));
 
-        // ブロック削除
+        // Delete blocks
         registrar.playToServer(
                 DeleteBlocksPacket.TYPE,
                 DeleteBlocksPacket.STREAM_CODEC,
@@ -33,7 +33,7 @@ public class ModNetwork {
                 RedoPacket.STREAM_CODEC,
                 (packet, ctx) -> packet.handle(ctx));
 
-        // モード同期
+        // Sync build mode
         registrar.playToServer(
                 SyncModePacket.TYPE,
                 SyncModePacket.STREAM_CODEC,

@@ -14,11 +14,11 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
- * クライアント→サーバー: ビルドモード同期パケット
+ * Client → Server: build mode sync packet
  *
- * クライアントでビルドモードが変更された際にサーバーへ通知する。
- * サーバーはモードに応じて BLOCK_INTERACTION_RANGE 属性を変更し、
- * 拡張リーチを有効/無効にする。
+ * Notifies the server when the build mode changes on the client.
+ * Depending on the mode, the server adjusts the BLOCK_INTERACTION_RANGE attribute
+ * to enable or disable extended reach.
  */
 public record SyncModePacket(int modeOrdinal) implements CustomPacketPayload {
 
@@ -46,11 +46,11 @@ public record SyncModePacket(int modeOrdinal) implements CustomPacketPayload {
 
             PlayerBuildData.setMode(player.getUUID(), mode);
 
-            // ─ 拡張リーチ属性の更新 ─
-            // Minecraft 1.20.5+ のバニラ属性 BLOCK_INTERACTION_RANGE を使用
+            // ─ Update the extended reach attribute ─
+            // Uses the vanilla BLOCK_INTERACTION_RANGE attribute (Minecraft 1.20.5+)
             var reachAttr = player.getAttribute(Attributes.BLOCK_INTERACTION_RANGE);
             if (reachAttr != null) {
-                // 既存のモディファイアを削除してから再適用
+                // Remove the existing modifier, then re-apply it
                 reachAttr.removeModifier(PlayerBuildData.REACH_MODIFIER_ID);
                 if (mode != BuildMode.NORMAL) {
                     reachAttr.addTransientModifier(new AttributeModifier(

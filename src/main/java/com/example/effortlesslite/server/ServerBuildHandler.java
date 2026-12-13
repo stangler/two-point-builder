@@ -23,7 +23,7 @@ import java.util.Map;
 public class ServerBuildHandler {
 
     // -------------------------------------------------------
-    // ブロック配置
+    // Place blocks
     // -------------------------------------------------------
     public static void handlePlaceBlocks(PlaceBlocksPacket packet, IPayloadContext context) {
         context.enqueueWork(() -> {
@@ -43,7 +43,7 @@ public class ServerBuildHandler {
                 if (!level.getBlockState(pos).isAir())
                     continue;
 
-                // クライアントから受け取った clickedFace を使って BlockPlaceContext を生成
+                // Build a BlockPlaceContext from the clickedFace received from the client
                 BlockHitResult hitResult = new BlockHitResult(
                         Vec3.atCenterOf(pos),
                         clickedFace,
@@ -55,7 +55,7 @@ public class ServerBuildHandler {
                 if (stateToPlace == null)
                     continue;
 
-                // setPlacedBy 前に上下の状態を記録（ドアの上半分など副作用で生成されるブロックを検出するため）
+                // Record the states above and below before setPlacedBy (to detect blocks created as side effects, such as the upper half of a door)
                 boolean aboveWasAir = level.getBlockState(pos.above()).isAir();
                 boolean belowWasAir = level.getBlockState(pos.below()).isAir();
 
@@ -63,7 +63,7 @@ public class ServerBuildHandler {
                 blockItem.getBlock().setPlacedBy(level, pos, stateToPlace, player, heldItem);
                 placed.add(pos.immutable());
 
-                // setPlacedBy によって新たに生成されたブロックも Undo 対象に追加
+                // Also add blocks newly created by setPlacedBy to the undo entry
                 if (aboveWasAir && !level.getBlockState(pos.above()).isAir()) {
                     placed.add(pos.above().immutable());
                 }
@@ -79,7 +79,7 @@ public class ServerBuildHandler {
     }
 
     // -------------------------------------------------------
-    // ブロック削除
+    // Delete blocks
     // -------------------------------------------------------
     public static void handleDeleteBlocks(DeleteBlocksPacket packet, IPayloadContext context) {
         context.enqueueWork(() -> {
@@ -131,9 +131,9 @@ public class ServerBuildHandler {
     }
 
     // -------------------------------------------------------
-    // モード同期
+    // Sync build mode
     // -------------------------------------------------------
     public static void handleSyncMode(SyncModePacket packet, IPayloadContext context) {
-        // SyncModePacket.java の handle() 内で処理済みのため、ここは空でOK
+        // Already handled in SyncModePacket.handle(), so nothing is needed here
     }
 }

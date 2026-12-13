@@ -8,7 +8,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** クライアント→サーバー: Redo パケット (データなし) */
+/** Client → Server: redo packet (no payload) */
 public record RedoPacket() implements CustomPacketPayload {
 
     public static final Type<RedoPacket> TYPE = new Type<>(

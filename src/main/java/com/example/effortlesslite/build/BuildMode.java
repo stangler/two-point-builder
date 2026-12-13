@@ -12,14 +12,14 @@ public enum BuildMode {
     ERASE_FLOOR,
     ERASE_CUBE;
 
-    /** 削除モードかどうか */
+    /** Returns whether this is an erase mode */
     public boolean isErase() {
         return this.ordinal() >= ERASE_NORMAL.ordinal();
     }
 
     /**
-     * 対応するベースモードを返す。
-     * 削除モードでも BlockCalculator の計算はベースモードで行う。
+     * Returns the corresponding base mode.
+     * Even in erase modes, BlockCalculator computes positions using the base mode.
      */
     public BuildMode toBaseMode() {
         return switch (this) {
@@ -32,13 +32,13 @@ public enum BuildMode {
         };
     }
 
-    /** Gキーで次のモードへ進む */
+    /** Advances to the next mode (G key) */
     public BuildMode next() {
         BuildMode[] values = BuildMode.values();
         return values[(this.ordinal() + 1) % values.length];
     }
 
-    /** HUD・ログ表示用の名前（既存コードの getDisplayName() に合わせる） */
+    /** Name shown in the HUD and logs */
     public String getDisplayName() {
         return switch (this) {
             case NORMAL       -> "Normal";

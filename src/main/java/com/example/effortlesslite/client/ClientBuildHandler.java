@@ -26,7 +26,7 @@ public class ClientBuildHandler {
 
     public static final double EXTENDED_REACH = 32.0;
 
-    /** PreviewRenderer から参照するプレビューブロックリスト */
+    /** Preview block list referenced by PreviewRenderer */
     public static List<BlockPos> previewBlocks = List.of();
 
     public static void onClientTick(LevelTickEvent.Post event) {
@@ -45,8 +45,8 @@ public class ClientBuildHandler {
             if (hit.getType() == HitResult.Type.BLOCK) {
                 BlockHitResult blockHit = (BlockHitResult) hit;
 
-                // 削除モード: クリックしたブロック自体を対象にする
-                // 配置モード: クリックした面の隣（空気の位置）を対象にする
+                // Erase mode: targets the clicked block itself
+                // Place mode: targets the position next to the clicked face (the air block)
                 BlockPos cursorPos = mode.isErase()
                         ? blockHit.getBlockPos()
                         : blockHit.getBlockPos().relative(blockHit.getDirection());
@@ -112,7 +112,7 @@ public class ClientBuildHandler {
 
         BuildMode mode = BuildState.mode;
 
-        // ── 単一ブロック削除（ERASE_NORMAL）──
+        // ── Single block erase (ERASE_NORMAL) ──
         if (mode == BuildMode.ERASE_NORMAL) {
             event.setCanceled(true);
             event.setSwingHand(false);
@@ -127,7 +127,7 @@ public class ClientBuildHandler {
             return;
         }
 
-        // ── 範囲削除（ERASE_LINE / WALL / FLOOR / CUBE）──
+        // ── Area erase (ERASE_LINE / WALL / FLOOR / CUBE) ──
         if (mode.isErase()) {
             event.setCanceled(true);
             event.setSwingHand(false);
@@ -140,7 +140,7 @@ public class ClientBuildHandler {
             return;
         }
 
-        // ── 以下は配置処理 ──
+        // ── Placement handling below ──
 
         boolean holdingBlock = mc.player.getMainHandItem().getItem() instanceof BlockItem;
 
@@ -174,7 +174,7 @@ public class ClientBuildHandler {
         processBuildClick(mc, targetPos, blockHit.getDirection());
     }
 
-    /** 範囲削除の2クリック処理 */
+    /** Two-click handling for area erase */
     private static void processEraseClick(Minecraft mc, BlockPos targetPos) {
         if (!BuildState.isFirstPositionSet()) {
             BuildState.firstPos = targetPos;
@@ -202,7 +202,7 @@ public class ClientBuildHandler {
         }
     }
 
-    /** 範囲配置の2クリック処理 */
+    /** Two-click handling for area placement */
     private static void processBuildClick(Minecraft mc, BlockPos targetPos, Direction direction) {
         if (!BuildState.isFirstPositionSet()) {
             BuildState.firstPos = targetPos;

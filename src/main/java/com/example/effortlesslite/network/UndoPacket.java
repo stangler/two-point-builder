@@ -8,7 +8,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** クライアント→サーバー: Undo パケット (データなし) */
+/** Client → Server: undo packet (no payload) */
 public record UndoPacket() implements CustomPacketPayload {
 
     public static final Type<UndoPacket> TYPE = new Type<>(

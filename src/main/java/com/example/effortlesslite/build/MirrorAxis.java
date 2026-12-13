@@ -1,11 +1,11 @@
 package com.example.effortlesslite.build;
 
 /**
- * ミラー軸列挙型
- * NONE : ミラーなし
- * X    : プレイヤー位置を中心にZ方向へミラー (東西対称)
- * Z    : プレイヤー位置を中心にX方向へミラー (南北対称)
- * XZ   : 両軸ミラー (4方向対称)
+ * Mirror axis enum
+ * NONE : no mirroring
+ * X    : mirrors along the Z direction around the player position (east-west symmetry)
+ * Z    : mirrors along the X direction around the player position (north-south symmetry)
+ * XZ   : mirrors on both axes (4-way symmetry)
  */
 public enum MirrorAxis {
     NONE("None"),
@@ -23,7 +23,7 @@ public enum MirrorAxis {
         return displayName;
     }
 
-    /** 次のミラー軸に循環切り替え */
+    /** Cycles to the next mirror axis */
     public MirrorAxis next() {
         MirrorAxis[] values = values();
         return values[(ordinal() + 1) % values.length];

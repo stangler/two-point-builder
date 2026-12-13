@@ -10,32 +10,32 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.*;
 
 /**
- * サーバー側でプレイヤーごとのビルドデータを管理するクラス
+ * Manages per-player build data on the server side
  *
- * 保持データ:
- *  - 現在のビルドモード
- *  - Undo スタック (最大20操作)
- *  - Redo スタック
+ * Data held:
+ *  - Current build mode
+ *  - Undo stack (up to 20 operations)
+ *  - Redo stack
  *
- * Undo/Redo エントリは Map<BlockPos, BlockState> で統一管理する:
- *   - ブロック配置のUndo: { pos → AIR }    → Undoで空気に戻す
- *   - ブロック削除のUndo: { pos → 元State } → Undoで元のブロックに戻す
- *   どちらも「マップの値の状態に戻す」という操作で統一されている。
+ * Undo/Redo entries are managed uniformly as Map<BlockPos, BlockState>:
+ *   - Undo of a placement: { pos → AIR }    → undo restores air
+ *   - Undo of a removal: { pos → original state } → undo restores the original block
+ *   Both are unified as "restore to the state stored in the map value".
  */
 public class PlayerBuildData {
 
-    /** 拡張リーチのモディファイアID */
+    /** Extended reach modifier ID */
     public static final Identifier REACH_MODIFIER_ID =
             Identifier.fromNamespaceAndPath("effortlesslite", "extended_reach");
 
-    /** 拡張リーチで加算する距離 (バニラ默認5 + 27 = 32ブロック) */
+    /** Distance added by extended reach (vanilla default 5 + 27 = 32 blocks) */
     public static final double EXTENDED_REACH_BONUS = 27.0;
 
-    /** Undo/Redo スタックの最大保持数 */
+    /** Maximum number of entries kept in the Undo/Redo stacks */
     public static final int MAX_HISTORY = 20;
 
     // ─────────────────────────────────────────────
-    // プレイヤーごとのデータ (UUID → 各データ)
+    // Per-player data (UUID → data)
     // ─────────────────────────────────────────────
 
     private static final Map<UUID, BuildMode>                            playerModes = new HashMap<>();
@@ -43,7 +43,7 @@ public class PlayerBuildData {
     private static final Map<UUID, Deque<Map<BlockPos, BlockState>>>     redoStacks  = new HashMap<>();
 
     // ─────────────────────────────────────────────
-    // ビルドモード
+    // Build mode
     // ─────────────────────────────────────────────
 
     public static void setMode(UUID uuid, BuildMode mode) {
@@ -55,12 +55,12 @@ public class PlayerBuildData {
     }
 
     // ─────────────────────────────────────────────
-    // Undo / Redo スタック操作
+    // Undo / Redo stack operations
     // ─────────────────────────────────────────────
 
     /**
-     * ブロック配置操�をUndoスタックに積む。
-     * 「Undoしたときにこれらの座標を空気に戻す」という情報を保存する。
+     * Pushes a block placement operation onto the Undo stack.
+     * Stores the information needed to restore these positions to air on undo.
      */
     public static void pushPlaceUndo(UUID uuid, List<BlockPos> positions, ServerLevel level) {
         if (positions.isEmpty()) return;
@@ -72,8 +72,8 @@ public class PlayerBuildData {
     }
 
     /**
-     * ブロック削除操作をUndoスタックに積む。
-     * 「Undoしたときにこれらの座標を元の状態に戻す」という情報を保存する。
+     * Pushes a block removal operation onto the Undo stack.
+     * Stores the information needed to restore these positions to their original state on undo.
      */
     public static void pushEraseUndo(UUID uuid, Map<BlockPos, BlockState> snapshot) {
         if (snapshot.isEmpty()) return;
@@ -81,9 +81,9 @@ public class PlayerBuildData {
     }
 
     /**
-     * Undo を実行する。
-     * スタックから取り出したマークの通りにブロックを復元する。
-     * 復元前の状態を Redo スタックに積む。
+     * Performs an undo.
+     * Restores blocks according to the entry popped from the stack.
+     * Pushes the pre-restore state onto the Redo stack.
      */
     public static boolean performUndo(UUID uuid, ServerLevel level) {
         Deque<Map<BlockPos, BlockState>> undo = undoStacks.get(uuid);
@@ -91,14 +91,14 @@ public class PlayerBuildData {
 
         Map<BlockPos, BlockState> restore = undo.pop();
 
-        // Redo 用：復元前の現在状態をキャプチャ
+        // For redo: capture the current state before restoring
         Map<BlockPos, BlockState> redoSnapshot = new LinkedHashMap<>();
         for (BlockPos pos : restore.keySet()) {
             redoSnapshot.put(pos, level.getBlockState(pos));
         }
         getRedoStack(uuid).push(redoSnapshot);
 
-        // 復元実行
+        // Perform the restore
         for (Map.Entry<BlockPos, BlockState> e : restore.entrySet()) {
             level.setBlock(e.getKey(), e.getValue(), 3);
         }
@@ -106,9 +106,9 @@ public class PlayerBuildData {
     }
 
     /**
-     * Redo を実行する。
-     * スタックから取り出したマークの通りにブロックを復元する。
-     * 復元前の状態を Undo スタックに積む。
+     * Performs a redo.
+     * Restores blocks according to the entry popped from the stack.
+     * Pushes the pre-restore state onto the Undo stack.
      */
     public static boolean performRedo(UUID uuid, ServerLevel level) {
         Deque<Map<BlockPos, BlockState>> redo = redoStacks.get(uuid);
@@ -116,14 +116,14 @@ public class PlayerBuildData {
 
         Map<BlockPos, BlockState> restore = redo.pop();
 
-        // Undo 用：復元前の現在状態をキャプチャ
+        // For undo: capture the current state before restoring
         Map<BlockPos, BlockState> undoSnapshot = new LinkedHashMap<>();
         for (BlockPos pos : restore.keySet()) {
             undoSnapshot.put(pos, level.getBlockState(pos));
         }
         getUndoStack(uuid).push(undoSnapshot);
 
-        // 復元実行
+        // Perform the restore
         for (Map.Entry<BlockPos, BlockState> e : restore.entrySet()) {
             level.setBlock(e.getKey(), e.getValue(), 3);
         }
@@ -131,7 +131,7 @@ public class PlayerBuildData {
     }
 
     // ─────────────────────────────────────────────
-    // プレイヤーログアウト時のクリーンアップ
+    // Cleanup on player logout
     // ─────────────────────────────────────────────
 
     public static void onPlayerLogout(UUID uuid) {
@@ -141,14 +141,14 @@ public class PlayerBuildData {
     }
 
     // ─────────────────────────────────────────────
-    // 内部ヘルパー
+    // Internal helpers
     // ─────────────────────────────────────────────
 
     private static void pushUndo(UUID uuid, Map<BlockPos, BlockState> snapshot) {
         Deque<Map<BlockPos, BlockState>> undo = getUndoStack(uuid);
         undo.push(new LinkedHashMap<>(snapshot));
         while (undo.size() > MAX_HISTORY) undo.pollLast();
-        // 新しい操作が積まれたらRedoをクリア
+        // Clear redo when a new operation is pushed
         getRedoStack(uuid).clear();
     }
 
