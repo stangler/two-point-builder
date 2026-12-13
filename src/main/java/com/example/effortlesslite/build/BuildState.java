@@ -48,8 +48,8 @@ public class BuildState {
         }
         String mirrorStr = mirror == MirrorAxis.NONE ? "" : " §e| Mirror: " + mirror.getDisplayName();
         String posStr = isFirstPositionSet()
-                ? " §a| Start: " + firstPos.toShortString() + " → §b右クリックで終点を指定"
-                : " §7| §b右クリックで始点を指定";
+                ? " §a| Start: " + firstPos.toShortString() + " → §bRight-click to set the end point"
+                : " §7| §bRight-click to set the start point";
         return "§7[Effortless Lite] §f" + mode.getDisplayName() + mirrorStr + posStr;
     }
 }

@@ -123,7 +123,7 @@ public class ClientBuildHandler {
             BlockPos targetPos = blockHit.getBlockPos();
             ClientPacketDistributor.sendToServer(new DeleteBlocksPacket(List.of(targetPos)));
             DimensionDisplayState.INSTANCE.onPlaced(targetPos, targetPos);
-            sendHudMessage(mc, "§c1 ブロックを削除しました");
+            sendHudMessage(mc, "§c1 block erased");
             return;
         }
 
@@ -156,7 +156,7 @@ public class ClientBuildHandler {
             BlockPos targetPos = blockHit.getBlockPos().relative(blockHit.getDirection());
             ClientPacketDistributor.sendToServer(new PlaceBlocksPacket(List.of(targetPos), blockHit.getDirection()));
             DimensionDisplayState.INSTANCE.onPlaced(targetPos, targetPos);
-            sendHudMessage(mc, "§a1 ブロックを配置しました");
+            sendHudMessage(mc, "§a1 block placed");
             return;
         }
 
@@ -178,8 +178,8 @@ public class ClientBuildHandler {
     private static void processEraseClick(Minecraft mc, BlockPos targetPos) {
         if (!BuildState.isFirstPositionSet()) {
             BuildState.firstPos = targetPos;
-            sendHudMessage(mc, "§c削除始点: §f" + targetPos.toShortString()
-                    + " §7| 次のクリックで終点を設定");
+            sendHudMessage(mc, "§cErase start: §f" + targetPos.toShortString()
+                    + " §7| Click again to set the end point");
         } else {
             BlockPos playerPos = mc.player.blockPosition();
             List<BlockPos> positions = BlockCalculator.calculate(
@@ -190,13 +190,13 @@ public class ClientBuildHandler {
                     playerPos);
 
             if (positions.isEmpty()) {
-                sendHudMessage(mc, "§c削除するブロックがありません");
+                sendHudMessage(mc, "§cNo blocks to erase");
                 return;
             }
 
             ClientPacketDistributor.sendToServer(new DeleteBlocksPacket(positions));
             DimensionDisplayState.INSTANCE.onPlaced(BuildState.firstPos, targetPos);
-            sendHudMessage(mc, "§c" + positions.size() + " ブロックを削除しました");
+            sendHudMessage(mc, "§c" + positions.size() + " blocks erased");
 
             BuildState.reset();
         }
@@ -207,7 +207,7 @@ public class ClientBuildHandler {
         if (!BuildState.isFirstPositionSet()) {
             BuildState.firstPos = targetPos;
             sendHudMessage(mc, "§aStart: §f" + targetPos.toShortString()
-                    + " §7| 次のクリックで終点を設定");
+                    + " §7| Click again to set the end point");
         } else {
             BlockPos playerPos = mc.player.blockPosition();
             List<BlockPos> positions = BlockCalculator.calculate(
@@ -218,13 +218,13 @@ public class ClientBuildHandler {
                     playerPos);
 
             if (positions.isEmpty()) {
-                sendHudMessage(mc, "§c配置するブロックがありません");
+                sendHudMessage(mc, "§cNo blocks to place");
                 return;
             }
 
             ClientPacketDistributor.sendToServer(new PlaceBlocksPacket(positions, direction));
             DimensionDisplayState.INSTANCE.onPlaced(BuildState.firstPos, targetPos);
-            sendHudMessage(mc, "§a" + positions.size() + " ブロックを配置しました");
+            sendHudMessage(mc, "§a" + positions.size() + " blocks placed");
 
             BuildState.reset();
         }

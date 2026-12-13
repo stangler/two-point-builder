@@ -46,11 +46,11 @@ public enum BuildMode {
             case WALL         -> "Wall";
             case FLOOR        -> "Floor";
             case CUBE         -> "Cube";
-            case ERASE_NORMAL -> "削除: Normal";
-            case ERASE_LINE   -> "削除: Line";
-            case ERASE_WALL   -> "削除: Wall";
-            case ERASE_FLOOR  -> "削除: Floor";
-            case ERASE_CUBE   -> "削除: Cube";
+            case ERASE_NORMAL -> "Erase: Normal";
+            case ERASE_LINE   -> "Erase: Line";
+            case ERASE_WALL   -> "Erase: Wall";
+            case ERASE_FLOOR  -> "Erase: Floor";
+            case ERASE_CUBE   -> "Erase: Cube";
         };
     }
 }

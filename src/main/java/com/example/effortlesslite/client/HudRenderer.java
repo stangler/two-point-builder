@@ -33,14 +33,14 @@ public class HudRenderer {
 
             if (!BuildState.isFirstPositionSet()) {
                 String action = (mode == BuildMode.NORMAL || mode == BuildMode.ERASE_NORMAL)
-                        ? (isErase ? "右クリックで1ブロック削除" : "右クリックで1ブロック配置")
-                        : "右クリックで始点を指定";
+                        ? (isErase ? "Right-click to erase 1 block" : "Right-click to place 1 block")
+                        : "Right-click to set the start point";
                 graphics.text(mc.font,
-                        "§7" + action + "  §8[Escape: キャンセル]",
+                        "§7" + action + "  §8[Escape: Cancel]",
                         x, y, 0xFFFFFFFF, false);
             } else {
                 graphics.text(mc.font,
-                        "§7右クリックで終点を指定" + (isErase ? "（削除確定）" : "") + "  §8[Escape: キャンセル]",
+                        "§7Right-click to set the end point" + (isErase ? " (confirm erase)" : "") + "  §8[Escape: Cancel]",
                         x, y, 0xFFFFFFFF, false);
             }
             y += lineHeight;
@@ -68,8 +68,8 @@ public class HudRenderer {
 
                 int total = dx * dy * dz;
                 String totalLabel = isErase
-                        ? "§c合計 " + total + " ブロック削除"
-                        : "§f合計 " + total + " ブロック";
+                        ? "§cTotal: " + total + " blocks to erase"
+                        : "§fTotal: " + total + " blocks";
                 int totalColor = (a << 24) | (isErase ? 0xFF4444 : 0xFFFFFF);
                 graphics.text(mc.font, totalLabel, x, y, totalColor, false);
             }
@@ -77,10 +77,10 @@ public class HudRenderer {
     }
 
     private static String formatDimText(int dx, int dy, int dz) {
-        if (dy == 1 && dz == 1) return dx + " ブロック";
-        if (dy == 1)             return dx + "ブロック × " + dz + "ブロック";
-        if (dz == 1)             return dx + "ブロック × " + dy + "ブロック";
-        return dx + " × " + dy + " × " + dz + " ブロック";
+        if (dy == 1 && dz == 1) return dx + (dx == 1 ? " block" : " blocks");
+        if (dy == 1)             return dx + " blocks × " + dz + " blocks";
+        if (dz == 1)             return dx + " blocks × " + dy + " blocks";
+        return dx + " × " + dy + " × " + dz + " blocks";
     }
 }
 
