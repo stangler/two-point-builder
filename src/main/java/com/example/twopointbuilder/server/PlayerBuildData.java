@@ -26,7 +26,7 @@ public class PlayerBuildData {
 
     /** Extended reach modifier ID */
     public static final Identifier REACH_MODIFIER_ID =
-            Identifier.fromNamespaceAndPath("TwoPointBuilder", "extended_reach");
+            Identifier.fromNamespaceAndPath("twopointbuilder", "extended_reach");
 
     /** Distance added by extended reach (vanilla default 5 + 27 = 32 blocks) */
     public static final double EXTENDED_REACH_BONUS = 27.0;
