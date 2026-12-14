@@ -24,20 +24,27 @@ public class TwoPointBuilder {
     public static final String MOD_ID = "twopointbuilder";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public TwoPointBuilder(IEventBus modEventBus) {
+    public TwoPointBuilder() {
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+
         ModNetwork.register();
 
-        if (FMLEnvironment.dist == Dist.CLIENT) {
-            modEventBus.addListener(ModKeyBindings::registerAll);
-            MinecraftForge.EVENT_BUS.register(HudRenderer.class);
-            MinecraftForge.EVENT_BUS.register(ClientBuildHandler.class);
-            MinecraftForge.EVENT_BUS.register(PreviewRenderer.class);
-        }
+        modEventBus.addListener(this::clientSetup);
 
         MinecraftForge.EVENT_BUS.addListener(this::onPlayerLogout);
         MinecraftForge.EVENT_BUS.addListener(this::onPlayerLogin);
 
         LOGGER.info("[Two Point Builder] Mod loaded!");
+    }
+
+    private void clientSetup(FMLClientSetupEvent event) {
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+            modEventBus.addListener(ModKeyBindings::registerAll);
+            MinecraftForge.EVENT_BUS.register(HudRenderer.class);
+            MinecraftForge.EVENT_BUS.register(ClientBuildHandler.class);
+            MinecraftForge.EVENT_BUS.register(PreviewRenderer.class);
+        }
     }
 
     private void onPlayerLogout(final PlayerEvent.PlayerLoggedOutEvent event) {
