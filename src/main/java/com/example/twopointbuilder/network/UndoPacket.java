@@ -1,28 +1,27 @@
 package com.example.twopointbuilder.network;
 
-import com.example.twopointbuilder.TwoPointBuilder;
 import com.example.twopointbuilder.server.ServerBuildHandler;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraftforge.network.NetworkEvent;
 
-/** Client → Server: undo packet (no payload) */
-public record UndoPacket() implements CustomPacketPayload {
+import java.util.function.Supplier;
 
-    public static final Type<UndoPacket> TYPE = new Type<>(
-            Identifier.fromNamespaceAndPath(TwoPointBuilder.MOD_ID, "undo"));
+public class UndoPacket {
 
-    public static final StreamCodec<FriendlyByteBuf, UndoPacket> STREAM_CODEC =
-            StreamCodec.unit(new UndoPacket());
-
-    @Override
-    public Type<? extends CustomPacketPayload> type() {
-        return TYPE;
+    public UndoPacket() {
     }
 
-    public void handle(IPayloadContext context) {
-        context.enqueueWork(() -> ServerBuildHandler.handleUndo(context));
+    public static void encode(UndoPacket packet, FriendlyByteBuf buf) {
+        // No data to encode
+    }
+
+    public static UndoPacket decode(FriendlyByteBuf buf) {
+        return new UndoPacket();
+    }
+
+    public static void handle(UndoPacket packet, Supplier<NetworkEvent.Context> ctxSupplier) {
+        NetworkEvent.Context ctx = ctxSupplier.get();
+        ctx.enqueueWork(() -> ServerBuildHandler.handleUndo(ctx));
+        ctx.setPacketHandled(true);
     }
 }

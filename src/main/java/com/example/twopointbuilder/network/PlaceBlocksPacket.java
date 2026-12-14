@@ -1,36 +1,54 @@
 package com.example.twopointbuilder.network;
 
-import com.example.twopointbuilder.TwoPointBuilder;
 import com.example.twopointbuilder.server.ServerBuildHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraftforge.network.NetworkEvent;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
-public record PlaceBlocksPacket(List<BlockPos> positions, Direction clickedFace) implements CustomPacketPayload {
+public class PlaceBlocksPacket {
 
-    public static final Type<PlaceBlocksPacket> TYPE = new Type<>(
-            Identifier.fromNamespaceAndPath(TwoPointBuilder.MOD_ID, "place_blocks"));
+    private final List<BlockPos> positions;
+    private final Direction clickedFace;
 
-    public static final StreamCodec<FriendlyByteBuf, PlaceBlocksPacket> STREAM_CODEC = StreamCodec.composite(
-            BlockPos.STREAM_CODEC.apply(ByteBufCodecs.list()),
-            PlaceBlocksPacket::positions,
-            ByteBufCodecs.idMapper(Direction::from3DDataValue, Direction::get3DDataValue),
-            PlaceBlocksPacket::clickedFace,
-            PlaceBlocksPacket::new);
-
-    @Override
-    public Type<? extends CustomPacketPayload> type() {
-        return TYPE;
+    public PlaceBlocksPacket(List<BlockPos> positions, Direction clickedFace) {
+        this.positions = positions;
+        this.clickedFace = clickedFace;
     }
 
-    public void handle(IPayloadContext context) {
-        context.enqueueWork(() -> ServerBuildHandler.handlePlaceBlocks(this, context));
+    public List<BlockPos> positions() {
+        return positions;
+    }
+
+    public Direction clickedFace() {
+        return clickedFace;
+    }
+
+    public static void encode(PlaceBlocksPacket packet, FriendlyByteBuf buf) {
+        buf.writeVarInt(packet.positions.size());
+        for (BlockPos pos : packet.positions) {
+            buf.writeBlockPos(pos);
+        }
+        buf.writeEnum(packet.clickedFace);
+    }
+
+    public static PlaceBlocksPacket decode(FriendlyByteBuf buf) {
+        int size = buf.readVarInt();
+        List<BlockPos> positions = new ArrayList<>(size);
+        for (int i = 0; i < size; i++) {
+            positions.add(buf.readBlockPos());
+        }
+        Direction face = buf.readEnum(Direction.class);
+        return new PlaceBlocksPacket(positions, face);
+    }
+
+    public static void handle(PlaceBlocksPacket packet, Supplier<NetworkEvent.Context> ctxSupplier) {
+        NetworkEvent.Context ctx = ctxSupplier.get();
+        ctx.enqueueWork(() -> ServerBuildHandler.handlePlaceBlocks(packet, ctx));
+        ctx.setPacketHandled(true);
     }
 }

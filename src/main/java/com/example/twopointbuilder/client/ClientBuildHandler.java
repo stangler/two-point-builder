@@ -4,6 +4,7 @@ import com.example.twopointbuilder.build.BlockCalculator;
 import com.example.twopointbuilder.build.BuildMode;
 import com.example.twopointbuilder.build.BuildState;
 import com.example.twopointbuilder.network.DeleteBlocksPacket;
+import com.example.twopointbuilder.network.ModNetwork;
 import com.example.twopointbuilder.network.PlaceBlocksPacket;
 import com.example.twopointbuilder.network.RedoPacket;
 import com.example.twopointbuilder.network.SyncModePacket;
@@ -16,9 +17,9 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.minecraftforge.client.event.InputEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import java.util.List;
 
@@ -26,14 +27,16 @@ public class ClientBuildHandler {
 
     public static final double EXTENDED_REACH = 32.0;
 
-    /** Preview block list referenced by PreviewRenderer */
     public static List<BlockPos> previewBlocks = List.of();
 
-    public static void onClientTick(LevelTickEvent.Post event) {
+    @SubscribeEvent
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+
         DimensionDisplayState.INSTANCE.tick();
 
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.gui.screen() != null) {
+        if (mc.player == null || mc.screen != null) {
             previewBlocks = List.of();
             return;
         }
@@ -45,8 +48,6 @@ public class ClientBuildHandler {
             if (hit.getType() == HitResult.Type.BLOCK) {
                 BlockHitResult blockHit = (BlockHitResult) hit;
 
-                // Erase mode: targets the clicked block itself
-                // Place mode: targets the position next to the clicked face (the air block)
                 BlockPos cursorPos = mode.isErase()
                         ? blockHit.getBlockPos()
                         : blockHit.getBlockPos().relative(blockHit.getDirection());
@@ -66,14 +67,15 @@ public class ClientBuildHandler {
         }
     }
 
+    @SubscribeEvent
     public static void onKeyInput(InputEvent.Key event) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.gui.screen() != null)
+        if (mc.player == null || mc.screen != null)
             return;
 
         if (ModKeyBindings.MODE_TOGGLE.consumeClick()) {
             BuildState.cycleMode();
-            ClientPacketDistributor.sendToServer(new SyncModePacket(BuildState.mode.ordinal()));
+            ModNetwork.getChannel().sendToServer(new SyncModePacket(BuildState.mode.ordinal()));
             DimensionDisplayState.INSTANCE.clearPreview();
             sendHudMessage(mc, "§fBuild Mode: §e" + BuildState.mode.getDisplayName());
         }
@@ -84,12 +86,12 @@ public class ClientBuildHandler {
         }
 
         if (ModKeyBindings.UNDO.consumeClick()) {
-            ClientPacketDistributor.sendToServer(new UndoPacket());
+            ModNetwork.getChannel().sendToServer(new UndoPacket());
             sendHudMessage(mc, "§eUndo");
         }
 
         if (ModKeyBindings.REDO.consumeClick()) {
-            ClientPacketDistributor.sendToServer(new RedoPacket());
+            ModNetwork.getChannel().sendToServer(new RedoPacket());
             sendHudMessage(mc, "§eRedo");
         }
 
@@ -102,6 +104,7 @@ public class ClientBuildHandler {
         }
     }
 
+    @SubscribeEvent
     public static void onInteractionKey(InputEvent.InteractionKeyMappingTriggered event) {
         if (!event.isUseItem() || event.getHand() != InteractionHand.MAIN_HAND)
             return;
@@ -112,7 +115,6 @@ public class ClientBuildHandler {
 
         BuildMode mode = BuildState.mode;
 
-        // ── Single block erase (ERASE_NORMAL) ──
         if (mode == BuildMode.ERASE_NORMAL) {
             event.setCanceled(true);
             event.setSwingHand(false);
@@ -121,13 +123,12 @@ public class ClientBuildHandler {
                 return;
             BlockHitResult blockHit = (BlockHitResult) hit;
             BlockPos targetPos = blockHit.getBlockPos();
-            ClientPacketDistributor.sendToServer(new DeleteBlocksPacket(List.of(targetPos)));
+            ModNetwork.getChannel().sendToServer(new DeleteBlocksPacket(List.of(targetPos)));
             DimensionDisplayState.INSTANCE.onPlaced(targetPos, targetPos);
             sendHudMessage(mc, "§c1 block erased");
             return;
         }
 
-        // ── Area erase (ERASE_LINE / WALL / FLOOR / CUBE) ──
         if (mode.isErase()) {
             event.setCanceled(true);
             event.setSwingHand(false);
@@ -139,8 +140,6 @@ public class ClientBuildHandler {
             processEraseClick(mc, targetPos);
             return;
         }
-
-        // ── Placement handling below ──
 
         boolean holdingBlock = mc.player.getMainHandItem().getItem() instanceof BlockItem;
 
@@ -154,7 +153,7 @@ public class ClientBuildHandler {
                 return;
             BlockHitResult blockHit = (BlockHitResult) hit;
             BlockPos targetPos = blockHit.getBlockPos().relative(blockHit.getDirection());
-            ClientPacketDistributor.sendToServer(new PlaceBlocksPacket(List.of(targetPos), blockHit.getDirection()));
+            ModNetwork.getChannel().sendToServer(new PlaceBlocksPacket(List.of(targetPos), blockHit.getDirection()));
             DimensionDisplayState.INSTANCE.onPlaced(targetPos, targetPos);
             sendHudMessage(mc, "§a1 block placed");
             return;
@@ -174,7 +173,6 @@ public class ClientBuildHandler {
         processBuildClick(mc, targetPos, blockHit.getDirection());
     }
 
-    /** Two-click handling for area erase */
     private static void processEraseClick(Minecraft mc, BlockPos targetPos) {
         if (!BuildState.isFirstPositionSet()) {
             BuildState.firstPos = targetPos;
@@ -194,7 +192,7 @@ public class ClientBuildHandler {
                 return;
             }
 
-            ClientPacketDistributor.sendToServer(new DeleteBlocksPacket(positions));
+            ModNetwork.getChannel().sendToServer(new DeleteBlocksPacket(positions));
             DimensionDisplayState.INSTANCE.onPlaced(BuildState.firstPos, targetPos);
             sendHudMessage(mc, "§c" + positions.size() + " blocks erased");
 
@@ -202,7 +200,6 @@ public class ClientBuildHandler {
         }
     }
 
-    /** Two-click handling for area placement */
     private static void processBuildClick(Minecraft mc, BlockPos targetPos, Direction direction) {
         if (!BuildState.isFirstPositionSet()) {
             BuildState.firstPos = targetPos;
@@ -222,7 +219,7 @@ public class ClientBuildHandler {
                 return;
             }
 
-            ClientPacketDistributor.sendToServer(new PlaceBlocksPacket(positions, direction));
+            ModNetwork.getChannel().sendToServer(new PlaceBlocksPacket(positions, direction));
             DimensionDisplayState.INSTANCE.onPlaced(BuildState.firstPos, targetPos);
             sendHudMessage(mc, "§a" + positions.size() + " blocks placed");
 
@@ -232,7 +229,7 @@ public class ClientBuildHandler {
 
     private static void sendHudMessage(Minecraft mc, String message) {
         if (mc.player != null) {
-            mc.gui.hud.setOverlayMessage(Component.literal(message), false);
+            mc.gui.setOverlayMessage(Component.literal(message), false);
         }
     }
 }

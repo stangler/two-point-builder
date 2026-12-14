@@ -1,8 +1,8 @@
 {
     "key.category.twopointbuilder.category": "Two Point Builder",
-    "key.twopointbuilder.mode_toggle": "Toggle Build Mode",
-    "key.twopointbuilder.mirror_toggle": "Toggle Mirror Axis",
-    "key.twopointbuilder.undo": "Undo Build",
-    "key.twopointbuilder.redo": "Redo Build",
-    "key.twopointbuilder.cancel": "Cancel Build"
+    "key.twopointbuilder.mode_toggle": "Switch Build Mode",
+    "key.twopointbuilder.mirror_toggle": "Switch Mirror Direction",
+    "key.twopointbuilder.undo": "Go Back One Step",
+    "key.twopointbuilder.redo": "Go Forward One Step",
+    "key.twopointbuilder.cancel": "Cancel"
 }

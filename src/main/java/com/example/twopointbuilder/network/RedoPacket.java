@@ -1,28 +1,27 @@
 package com.example.twopointbuilder.network;
 
-import com.example.twopointbuilder.TwoPointBuilder;
 import com.example.twopointbuilder.server.ServerBuildHandler;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraftforge.network.NetworkEvent;
 
-/** Client → Server: redo packet (no payload) */
-public record RedoPacket() implements CustomPacketPayload {
+import java.util.function.Supplier;
 
-    public static final Type<RedoPacket> TYPE = new Type<>(
-            Identifier.fromNamespaceAndPath(TwoPointBuilder.MOD_ID, "redo"));
+public class RedoPacket {
 
-    public static final StreamCodec<FriendlyByteBuf, RedoPacket> STREAM_CODEC =
-            StreamCodec.unit(new RedoPacket());
-
-    @Override
-    public Type<? extends CustomPacketPayload> type() {
-        return TYPE;
+    public RedoPacket() {
     }
 
-    public void handle(IPayloadContext context) {
-        context.enqueueWork(() -> ServerBuildHandler.handleRedo(context));
+    public static void encode(RedoPacket packet, FriendlyByteBuf buf) {
+        // No data to encode
+    }
+
+    public static RedoPacket decode(FriendlyByteBuf buf) {
+        return new RedoPacket();
+    }
+
+    public static void handle(RedoPacket packet, Supplier<NetworkEvent.Context> ctxSupplier) {
+        NetworkEvent.Context ctx = ctxSupplier.get();
+        ctx.enqueueWork(() -> ServerBuildHandler.handleRedo(ctx));
+        ctx.setPacketHandled(true);
     }
 }

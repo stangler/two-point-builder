@@ -1,42 +1,50 @@
 package com.example.twopointbuilder.network;
 
-import com.example.twopointbuilder.server.ServerBuildHandler;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import com.example.twopointbuilder.TwoPointBuilder;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.simple.SimpleChannel;
 
 public class ModNetwork {
 
-    public static void register(final RegisterPayloadHandlersEvent event) {
-        final PayloadRegistrar registrar = event.registrar("1");
+    private static final String PROTOCOL_VERSION = "1";
+    private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
+            new ResourceLocation(TwoPointBuilder.MOD_ID, "main"),
+            () -> PROTOCOL_VERSION,
+            PROTOCOL_VERSION::equals,
+            PROTOCOL_VERSION::equals
+    );
 
-        // Place blocks
-        registrar.playToServer(
-                PlaceBlocksPacket.TYPE,
-                PlaceBlocksPacket.STREAM_CODEC,
-                (packet, ctx) -> packet.handle(ctx));
+    public static void register() {
+        int id = 0;
 
-        // Delete blocks
-        registrar.playToServer(
-                DeleteBlocksPacket.TYPE,
-                DeleteBlocksPacket.STREAM_CODEC,
-                (packet, ctx) -> packet.handle(ctx));
+        CHANNEL.registerMessage(id++, PlaceBlocksPacket.class,
+                PlaceBlocksPacket::encode,
+                PlaceBlocksPacket::decode,
+                PlaceBlocksPacket::handle);
 
-        // Undo
-        registrar.playToServer(
-                UndoPacket.TYPE,
-                UndoPacket.STREAM_CODEC,
-                (packet, ctx) -> packet.handle(ctx));
+        CHANNEL.registerMessage(id++, DeleteBlocksPacket.class,
+                DeleteBlocksPacket::encode,
+                DeleteBlocksPacket::decode,
+                DeleteBlocksPacket::handle);
 
-        // Redo
-        registrar.playToServer(
-                RedoPacket.TYPE,
-                RedoPacket.STREAM_CODEC,
-                (packet, ctx) -> packet.handle(ctx));
+        CHANNEL.registerMessage(id++, UndoPacket.class,
+                UndoPacket::encode,
+                UndoPacket::decode,
+                UndoPacket::handle);
 
-        // Sync build mode
-        registrar.playToServer(
-                SyncModePacket.TYPE,
-                SyncModePacket.STREAM_CODEC,
-                (packet, ctx) -> packet.handle(ctx));
+        CHANNEL.registerMessage(id++, RedoPacket.class,
+                RedoPacket::encode,
+                RedoPacket::decode,
+                RedoPacket::handle);
+
+        CHANNEL.registerMessage(id++, SyncModePacket.class,
+                SyncModePacket::encode,
+                SyncModePacket::decode,
+                SyncModePacket::handle);
+    }
+
+    public static SimpleChannel getChannel() {
+        return CHANNEL;
     }
 }

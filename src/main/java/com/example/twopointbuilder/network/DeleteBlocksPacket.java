@@ -1,33 +1,45 @@
 package com.example.twopointbuilder.network;
 
-import com.example.twopointbuilder.TwoPointBuilder;
 import com.example.twopointbuilder.server.ServerBuildHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraftforge.network.NetworkEvent;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
-public record DeleteBlocksPacket(List<BlockPos> positions) implements CustomPacketPayload {
+public class DeleteBlocksPacket {
 
-    public static final Type<DeleteBlocksPacket> TYPE = new Type<>(
-            Identifier.fromNamespaceAndPath(TwoPointBuilder.MOD_ID, "delete_blocks"));
+    private final List<BlockPos> positions;
 
-    public static final StreamCodec<FriendlyByteBuf, DeleteBlocksPacket> STREAM_CODEC = StreamCodec.composite(
-            BlockPos.STREAM_CODEC.apply(ByteBufCodecs.list()),
-            DeleteBlocksPacket::positions,
-            DeleteBlocksPacket::new);
-
-    @Override
-    public Type<? extends CustomPacketPayload> type() {
-        return TYPE;
+    public DeleteBlocksPacket(List<BlockPos> positions) {
+        this.positions = positions;
     }
 
-    public void handle(IPayloadContext context) {
-        context.enqueueWork(() -> ServerBuildHandler.handleDeleteBlocks(this, context));
+    public List<BlockPos> positions() {
+        return positions;
+    }
+
+    public static void encode(DeleteBlocksPacket packet, FriendlyByteBuf buf) {
+        buf.writeVarInt(packet.positions.size());
+        for (BlockPos pos : packet.positions) {
+            buf.writeBlockPos(pos);
+        }
+    }
+
+    public static DeleteBlocksPacket decode(FriendlyByteBuf buf) {
+        int size = buf.readVarInt();
+        List<BlockPos> positions = new ArrayList<>(size);
+        for (int i = 0; i < size; i++) {
+            positions.add(buf.readBlockPos());
+        }
+        return new DeleteBlocksPacket(positions);
+    }
+
+    public static void handle(DeleteBlocksPacket packet, Supplier<NetworkEvent.Context> ctxSupplier) {
+        NetworkEvent.Context ctx = ctxSupplier.get();
+        ctx.enqueueWork(() -> ServerBuildHandler.handleDeleteBlocks(packet, ctx));
+        ctx.setPacketHandled(true);
     }
 }
