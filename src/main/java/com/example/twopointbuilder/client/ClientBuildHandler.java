@@ -61,6 +61,8 @@ public class ClientBuildHandler {
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
 
+        BuildState.tickCooldown();
+
         DimensionDisplayState.INSTANCE.tick();
 
         Minecraft mc = Minecraft.getInstance();
@@ -154,6 +156,7 @@ public class ClientBuildHandler {
         }
 
         if (mode.isErase()) {
+            if (BuildState.clickCooldown > 0) return;
             event.setCanceled(true);
             event.setSwingHand(false);
             HitResult hit = mc.player.pick(EXTENDED_REACH, 0.0f, false);
@@ -185,6 +188,8 @@ public class ClientBuildHandler {
 
         if (!holdingBlock)
             return;
+
+        if (BuildState.clickCooldown > 0) return;
         event.setCanceled(true);
         event.setSwingHand(false);
 
@@ -198,6 +203,7 @@ public class ClientBuildHandler {
     private static void processEraseClick(Minecraft mc, BlockPos targetPos) {
         if (!BuildState.isFirstPositionSet()) {
             BuildState.firstPos = targetPos;
+            BuildState.clickCooldown = 5;
             sendHudMessage(mc, "§cErase start: §f" + targetPos.toShortString()
                     + " §7| Click again to set the end point");
         } else {
@@ -225,6 +231,7 @@ public class ClientBuildHandler {
     private static void processBuildClick(Minecraft mc, BlockPos targetPos, Direction direction) {
         if (!BuildState.isFirstPositionSet()) {
             BuildState.firstPos = targetPos;
+            BuildState.clickCooldown = 5;
             sendHudMessage(mc, "§aStart: §f" + targetPos.toShortString()
                     + " §7| Click again to set the end point");
         } else {

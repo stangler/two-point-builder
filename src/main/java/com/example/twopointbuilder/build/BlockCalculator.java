@@ -34,7 +34,7 @@ public class BlockCalculator {
         List<BlockPos> positions = new ArrayList<>();
 
         switch (mode) {
-            case BOX -> calculateBox(positions, start, end);
+            case BOX, ERASE_BOX -> calculateBox(positions, start, end);
             default  -> positions.add(start);
         }
 
