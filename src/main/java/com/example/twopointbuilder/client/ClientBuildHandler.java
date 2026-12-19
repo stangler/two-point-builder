@@ -16,6 +16,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
@@ -25,9 +26,37 @@ import java.util.List;
 public class ClientBuildHandler {
 
     public static final double EXTENDED_REACH = 32.0;
+    public static final double AIR_TARGET_DISTANCE = 6.0;
 
     /** Preview block list referenced by PreviewRenderer */
     public static List<BlockPos> previewBlocks = List.of();
+
+    private record PlaceTarget(BlockPos pos, Direction dir) {}
+
+    private static PlaceTarget resolvePlaceTarget(Minecraft mc, BuildMode mode) {
+        HitResult hit = mc.player.pick(EXTENDED_REACH, 0.0f, false);
+        if (hit.getType() == HitResult.Type.BLOCK) {
+            BlockHitResult blockHit = (BlockHitResult) hit;
+            if (mode.isErase()) {
+                return new PlaceTarget(blockHit.getBlockPos(), blockHit.getDirection());
+            } else {
+                return new PlaceTarget(
+                    blockHit.getBlockPos().relative(blockHit.getDirection()),
+                    blockHit.getDirection()
+                );
+            }
+        }
+        // air target for placement modes only
+        if (!mode.isErase()) {
+            Vec3 eye = mc.player.getEyePosition(0.0f);
+            Vec3 view = mc.player.getViewVector(0.0f);
+            Vec3 target = eye.add(view.x * AIR_TARGET_DISTANCE, view.y * AIR_TARGET_DISTANCE, view.z * AIR_TARGET_DISTANCE);
+            BlockPos airPos = BlockPos.containing(target.x, target.y, target.z);
+            Direction dir = mc.player.getDirection().getOpposite();
+            return new PlaceTarget(airPos, dir);
+        }
+        return null;
+    }
 
     public static void onClientTick(LevelTickEvent.Post event) {
         DimensionDisplayState.INSTANCE.tick();
@@ -40,26 +69,20 @@ public class ClientBuildHandler {
 
         BuildMode mode = BuildState.mode;
 
-        if (BuildState.isFirstPositionSet() && mode != BuildMode.NORMAL && mode != BuildMode.ERASE_NORMAL) {
-            HitResult hit = mc.player.pick(EXTENDED_REACH, 0.0f, false);
-            if (hit.getType() == HitResult.Type.BLOCK) {
-                BlockHitResult blockHit = (BlockHitResult) hit;
-
-                // Erase mode: targets the clicked block itself
-                // Place mode: targets the position next to the clicked face (the air block)
-                BlockPos cursorPos = mode.isErase()
-                        ? blockHit.getBlockPos()
-                        : blockHit.getBlockPos().relative(blockHit.getDirection());
-
+        if (BuildState.isFirstPositionSet() && mode != BuildMode.NORMAL && !mode.isErase()) {
+            PlaceTarget target = resolvePlaceTarget(mc, mode);
+            if (target != null) {
                 BlockPos playerPos = mc.player.blockPosition();
                 previewBlocks = BlockCalculator.calculate(
-                        mode.toBaseMode(),
+                        mode,
                         BuildState.firstPos,
-                        cursorPos,
+                        target.pos,
                         BuildState.mirror,
                         playerPos);
 
-                DimensionDisplayState.INSTANCE.updatePreview(BuildState.firstPos, cursorPos);
+                DimensionDisplayState.INSTANCE.updatePreview(BuildState.firstPos, target.pos);
+            } else {
+                previewBlocks = List.of();
             }
         } else {
             previewBlocks = List.of();
@@ -165,13 +188,11 @@ public class ClientBuildHandler {
         event.setCanceled(true);
         event.setSwingHand(false);
 
-        HitResult hit = mc.player.pick(EXTENDED_REACH, 0.0f, false);
-        if (hit.getType() != HitResult.Type.BLOCK)
+        PlaceTarget target = resolvePlaceTarget(mc, mode);
+        if (target == null)
             return;
 
-        BlockHitResult blockHit = (BlockHitResult) hit;
-        BlockPos targetPos = blockHit.getBlockPos().relative(blockHit.getDirection());
-        processBuildClick(mc, targetPos, blockHit.getDirection());
+        processBuildClick(mc, target.pos, target.dir);
     }
 
     /** Two-click handling for area erase */

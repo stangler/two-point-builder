@@ -61,6 +61,8 @@ A lightweight building-assistance mod for Minecraft 26.4 / NeoForge, inspired by
 
 ## 🪄 Usage
 
+> 範囲指定モードでは、空中でも始点・終点を指定可能（視線方向6ブロック先）。
+
 ### 🧱 Placing blocks
 
 1. Press **[G]** to choose a build mode (e.g., Wall).
