@@ -10,11 +10,9 @@ import java.util.Set;
 /**
  * Computes the list of block positions for the current build mode
  *
- * Behavior of each mode:
- *  LINE  : blocks on the straight line between the start and end points (interpolated along the longest axis)
- *  WALL  : a vertical wall between the start and end points (extends along the axis with the larger horizontal distance)
- *  FLOOR : a horizontal floor enclosed by the start and end points (Y is fixed to the start point)
- *  CUBE  : the entire bounding box enclosed by the start and end points
+ * Behavior:
+ *  BOX: fills the entire bounding box enclosed by the start and end points.
+ *       When two points are aligned on an axis, it naturally becomes a line or a plane.
  */
 public class BlockCalculator {
 
@@ -36,11 +34,8 @@ public class BlockCalculator {
         List<BlockPos> positions = new ArrayList<>();
 
         switch (mode) {
-            case LINE  -> calculateLine(positions, start, end);
-            case WALL  -> calculateWall(positions, start, end);
-            case FLOOR -> calculateFloor(positions, start, end);
-            case CUBE  -> calculateCube(positions, start, end);
-            default    -> positions.add(start);
+            case BOX -> calculateBox(positions, start, end);
+            default  -> positions.add(start);
         }
 
         // Mirroring
@@ -60,77 +55,8 @@ public class BlockCalculator {
     // Per-mode calculation logic
     // ─────────────────────────────────────────────
 
-    /** LINE: straight line from start to end */
-    private static void calculateLine(List<BlockPos> positions, BlockPos start, BlockPos end) {
-        int dx = end.getX() - start.getX();
-        int dy = end.getY() - start.getY();
-        int dz = end.getZ() - start.getZ();
-        int steps = Math.max(Math.max(Math.abs(dx), Math.abs(dy)), Math.abs(dz));
-
-        if (steps == 0) {
-            positions.add(start);
-            return;
-        }
-
-        Set<BlockPos> seen = new HashSet<>();
-        for (int i = 0; i <= steps; i++) {
-            int x = start.getX() + (int) Math.round((double) dx * i / steps);
-            int y = start.getY() + (int) Math.round((double) dy * i / steps);
-            int z = start.getZ() + (int) Math.round((double) dz * i / steps);
-            BlockPos pos = new BlockPos(x, y, z);
-            if (seen.add(pos)) positions.add(pos);
-        }
-    }
-
-    /**
-     * WALL: vertical wall between the start and end points
-     * Extends along the axis with the larger horizontal distance (dx vs dz), and also along Y
-     */
-    private static void calculateWall(List<BlockPos> positions, BlockPos start, BlockPos end) {
-        int minY = Math.min(start.getY(), end.getY());
-        int maxY = Math.max(start.getY(), end.getY());
-
-        int dx = Math.abs(end.getX() - start.getX());
-        int dz = Math.abs(end.getZ() - start.getZ());
-
-        if (dx >= dz) {
-            // Extend along the X axis (Z fixed to the start point's Z)
-            int minX = Math.min(start.getX(), end.getX());
-            int maxX = Math.max(start.getX(), end.getX());
-            for (int x = minX; x <= maxX; x++) {
-                for (int y = minY; y <= maxY; y++) {
-                    positions.add(new BlockPos(x, y, start.getZ()));
-                }
-            }
-        } else {
-            // Extend along the Z axis (X fixed to the start point's X)
-            int minZ = Math.min(start.getZ(), end.getZ());
-            int maxZ = Math.max(start.getZ(), end.getZ());
-            for (int z = minZ; z <= maxZ; z++) {
-                for (int y = minY; y <= maxY; y++) {
-                    positions.add(new BlockPos(start.getX(), y, z));
-                }
-            }
-        }
-    }
-
-    /** FLOOR: horizontal floor enclosed by the start and end points (Y = start point's Y) */
-    private static void calculateFloor(List<BlockPos> positions, BlockPos start, BlockPos end) {
-        int y = start.getY();
-        int minX = Math.min(start.getX(), end.getX());
-        int maxX = Math.max(start.getX(), end.getX());
-        int minZ = Math.min(start.getZ(), end.getZ());
-        int maxZ = Math.max(start.getZ(), end.getZ());
-
-        for (int x = minX; x <= maxX; x++) {
-            for (int z = minZ; z <= maxZ; z++) {
-                positions.add(new BlockPos(x, y, z));
-            }
-        }
-    }
-
-    /** CUBE: fills the entire bounding box enclosed by the start and end points */
-    private static void calculateCube(List<BlockPos> positions, BlockPos start, BlockPos end) {
+    /** BOX: fills the entire bounding box enclosed by the start and end points */
+    private static void calculateBox(List<BlockPos> positions, BlockPos start, BlockPos end) {
         int minX = Math.min(start.getX(), end.getX());
         int maxX = Math.max(start.getX(), end.getX());
         int minY = Math.min(start.getY(), end.getY());

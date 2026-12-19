@@ -71,7 +71,7 @@ public class ClientBuildHandler {
 
         BuildMode mode = BuildState.mode;
 
-        if (BuildState.isFirstPositionSet() && mode != BuildMode.NORMAL && !mode.isErase()) {
+        if (BuildState.isFirstPositionSet() && mode != BuildMode.NORMAL && mode != BuildMode.ERASE_NORMAL) {
             PlaceTarget target = resolvePlaceTarget(mc, mode);
             if (target != null) {
                 BlockPos playerPos = mc.player.blockPosition();

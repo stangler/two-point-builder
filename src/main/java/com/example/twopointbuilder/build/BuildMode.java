@@ -2,15 +2,9 @@ package com.example.twopointbuilder.build;
 
 public enum BuildMode {
     NORMAL,
-    LINE,
-    WALL,
-    FLOOR,
-    CUBE,
+    BOX,
     ERASE_NORMAL,
-    ERASE_LINE,
-    ERASE_WALL,
-    ERASE_FLOOR,
-    ERASE_CUBE;
+    ERASE_BOX;
 
     /** Returns whether this is an erase mode */
     public boolean isErase() {
@@ -24,10 +18,7 @@ public enum BuildMode {
     public BuildMode toBaseMode() {
         return switch (this) {
             case ERASE_NORMAL -> NORMAL;
-            case ERASE_LINE   -> LINE;
-            case ERASE_WALL   -> WALL;
-            case ERASE_FLOOR  -> FLOOR;
-            case ERASE_CUBE   -> CUBE;
+            case ERASE_BOX    -> BOX;
             default           -> this;
         };
     }
@@ -42,15 +33,9 @@ public enum BuildMode {
     public String getDisplayName() {
         return switch (this) {
             case NORMAL       -> "Normal";
-            case LINE         -> "Line";
-            case WALL         -> "Wall";
-            case FLOOR        -> "Floor";
-            case CUBE         -> "Cube";
+            case BOX          -> "Box";
             case ERASE_NORMAL -> "Erase: Normal";
-            case ERASE_LINE   -> "Erase: Line";
-            case ERASE_WALL   -> "Erase: Wall";
-            case ERASE_FLOOR  -> "Erase: Floor";
-            case ERASE_CUBE   -> "Erase: Cube";
+            case ERASE_BOX    -> "Erase: Box";
         };
     }
 }
