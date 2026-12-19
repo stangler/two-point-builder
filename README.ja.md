@@ -2,7 +2,7 @@
 
 # 🏗️ Two Point Builder
 
-Minecraft 26.4 / NeoForge 向けの簡易建築支援Mod。
+Minecraft 1.20.1 / Forge 向けの簡易建築支援Mod。
 [Effortless Building](https://www.curseforge.com/minecraft/mc-mods/effortless-building) にインスパイアされた軽量版です。
 
 ---
@@ -11,18 +11,18 @@ Minecraft 26.4 / NeoForge 向けの簡易建築支援Mod。
 
 ### 📋 必要なもの
 
-- **Minecraft Java Edition 26.4**
-- **NeoForge 26.4.0.25-beta**
+- **Minecraft Java Edition 1.20.1**
+- **Forge 47.x**
 
 ### 📝 手順
 
-1. [NeoForge 公式サイト](https://neoforged.net/) から **NeoForge 26.4.0.25-beta** のインストーラーをダウンロードして実行する
+1. [Forge 公式サイト](https://files.minecraftforge.net/) から **Minecraft 1.20.1 用の Forge** のインストーラーをダウンロードして実行する
 2. `twopointbuilder-1.0.0.jar` を以下のフォルダに置く
 
    ```
    %appdata%\.minecraft\mods\
    ```
-3. Minecraft Launcher で **NeoForge 26.4.0.25-beta** プロファイルを選択して起動する
+3. Minecraft Launcher で **Forge** プロファイルを選択して起動する
 
 ---
 
@@ -30,11 +30,9 @@ Minecraft 26.4 / NeoForge 向けの簡易建築支援Mod。
 
 | 機能 | 説明 |
 | --- | --- |
-| **📏 Line** | 始点と終点を結ぶ直線にブロックを配置 |
-| **🧱 Wall** | 始点と終点の間に垂直な壁を配置 |
-| **🏢 Floor** | 始点と終点で囲まれた水平な床を配置 |
-| **📦 Cube** | 始点と終点のバウンディングボックス全体を埋める |
-| **🗑️ 削除モード** | 上記モードと同じ範囲指定でブロックを一括削除（赤いアウトラインでプレビュー） |
+| **📦 Box** | 始点と終点で囲まれた直方体を配置。2点の軸が揃うと自動で平面や直線になる（壁・床・直線） |
+| **☁️ 空中指定** | ブロックを見ていないときは、視線方向6ブロック先を始点・終点にできる。空中でも建築可能 |
+| **🗑️ 削除モード** | Boxと同じ範囲指定でブロックを一括削除（赤いアウトラインでプレビュー） |
 | **🪞 ミラー** | プレイヤー位置を中心に X軸 / Z軸 / XZ軸 対称配置 |
 | **↩️ Undo/Redo** | 配置・削除どちらも取り消し・やり直し可能（最大20操作）。ドアの上半分など複数ブロックで構成されるブロックも正しく取り消し |
 | **🎯 拡張リーチ** | 最大32ブロック先にブロックを配置・削除可能 |
@@ -48,38 +46,51 @@ Minecraft 26.4 / NeoForge 向けの簡易建築支援Mod。
 
 | キー | 操作 |
 | --- | --- |
-| `G` | 🔄 ビルドモードを切り替え (Normal → Line → Wall → Floor → Cube → 削除: Normal → 削除: Line → ...) |
+| `G` | 🔄 ビルドモードを切り替え (Normal → Box → 削除: Normal → 削除: Box → ...) |
 | `H` | 🪞 ミラー軸を切り替え (None → X → Z → XZ → ...) |
 | `Z` | ↩️ Undo（直前の配置・削除を取り消す） |
 | `Y` | 🔄 Redo（取り消した操作をやり直す） |
 | `Escape` | ❌ 始点をリセットしてキャンセル |
 
-> ⌨️ キーバインドはゲームの「設定 > コントロール > Two Point Builder」から変更できます。
+> ⌨️ キーバインドはゲームの「設定 > コントロール > キー設定 > Two Point Builder」から変更できます。
 
 ---
 
 ## 🪄 使い方
 
-
-> 空中でも始点・終点を指定可能（視線方向6ブロック先）。
 ### 🧱 ブロックを配置する
 
-1. **[G]** キーでビルドモードを選ぶ（例: Wall）
+1. **[G]** キーでビルドモードを選ぶ（例: Box）
 2. 🖐️ 手にブロックを持つ
-3. 🟦 壁の**始点**を右クリック → 画面にシアン色のアウトラインが表示される
-4. 🟦 壁の**終点**を右クリック → ブロックが一括配置される
+3. 🟦 **始点**を右クリック → 画面にシアン色のアウトラインが表示される
+4. 🟦 **終点**を右クリック → ブロックが一括配置される
 5. 🪞 ミラーを使う場合は **[H]** で軸を設定してから上記を行う
 
 > **Normal モード**の場合は1クリックで即座に1ブロック配置されます。
 
+#### 📏 Boxモードでの形の決まり方
+
+始点と終点の位置関係で、形が自動で決まります。
+
+| 始点と終点 | できる形 |
+| --- | --- |
+| 1つの軸だけが違う | 直線 |
+| 2つの軸が違う | 平面（壁や床） |
+| 3つの軸すべてが違う | 中身の詰まった直方体 |
+
+#### ☁️ 空中で建築する
+
+ブロックを見ていない状態でクリックすると、視線方向6ブロック先の位置が使われます。始点・終点ともに空中で指定できます。
+
 ### 🗑️ ブロックを削除する
 
-1. **[G]** キーを何度か押して削除モードに切り替える（HUDに赤文字で「削除: Cube」等と表示される）
+1. **[G]** キーを何度か押して削除モードに切り替える（HUDに赤文字で「削除: Box」等と表示される）
 2. 🟥 削除したい範囲の**始点**を右クリック → 赤いアウトラインが表示される
 3. 🟥 範囲の**終点**を右クリック → 範囲内のブロックが一括削除される
 
 > **削除: Normal モード**の場合は1クリックで即座に1ブロック削除されます。
 > 削除した操作も **[Z]** キーで Undo できます。
+> 削除モードは、ブロックを見ている必要があります（空中指定は使われません）。
 
 ### 📐 寸法表示
 
@@ -96,14 +107,14 @@ src/main/java/com/example/twopointbuilder/
 ├── 📄 TwoPointBuilder.java          # メインクラス（ネットワーク・キーバインド登録、ログイン/ログアウト時のリーチ修復・データクリーンアップ）
 │
 ├── 📂 build/
-│   ├── BuildMode.java           # ビルドモード列挙 (NORMAL/LINE/WALL/FLOOR/CUBE + 削除モード5種)
+│   ├── BuildMode.java           # ビルドモード列挙 (NORMAL/BOX + 削除モード)
 │   ├── MirrorAxis.java          # ミラー軸列挙 (NONE/X/Z/XZ)
 │   ├── BuildState.java          # クライアント側状態管理 (始点・モード)
 │   └── BlockCalculator.java     # ブロック座標計算ロジック (コアアルゴリズム、最大512ブロック)
 │
 ├── 📂 client/
 │   ├── ModKeyBindings.java      # キーバインド定義・登録
-│   ├── ClientBuildHandler.java  # キー入力・右クリックの処理、プレビュー計算
+│   ├── ClientBuildHandler.java  # キー入力・右クリックの処理、プレビュー計算、空中指定
 │   ├── DimensionDisplayState.java # 寸法表示の状態管理（プレビュー中・配置後のタイマー・フェードアウト）
 │   ├── PreviewRenderer.java     # ゴーストブロックのアウトライン描画（配置=シアン・削除=赤）
 │   └── HudRenderer.java         # 画面左上のHUD表示（モード・ミラー・操作ヒント・寸法・合計ブロック数）
@@ -127,8 +138,8 @@ src/main/java/com/example/twopointbuilder/
 
 ### 📋 必要なもの
 
-- **JDK 25**
-- 🌐 インターネット接続 (Gradle が NeoForge をダウンロード)
+- **JDK 17**
+- 🌐 インターネット接続 (Gradle が Forge をダウンロード)
 
 ### ⚙️ コマンド
 
@@ -162,6 +173,7 @@ gradlew.bat build
 | 📦 一度に配置・削除できるブロック数 | 最大 512 ブロック |
 | 📜 Undo/Redo 履歴数 | 最大 20 操作 |
 | 🎯 拡張リーチ距離 | 最大 32 ブロック |
+| ☁️ 空中指定の距離 | 視線方向 6 ブロック先 |
 
 ---
 
@@ -169,16 +181,17 @@ gradlew.bat build
 
 | 項目 | 詳細 |
 | --- | --- |
-| 🎮 **Minecraft** | 26.4 |
-| 🔧 **ModLoader** | NeoForge 26.4.0.25-beta |
-| ☕ **Java** | 25 |
-| 🧮 **ブロック座標計算** | `BlockCalculator.java` でモードごとにアルゴリズムを実装 |
+| 🎮 **Minecraft** | 1.20.1 |
+| 🔧 **ModLoader** | Forge 47.x |
+| ☕ **Java** | 17 |
+| 🧮 **ブロック座標計算** | `BlockCalculator.java` で実装（Boxモード: 2点で囲まれた直方体の全ブロック） |
 | 🌐 **ネットワーク** | C→S のみの単方向通信 (クライアントで計算 → サーバーで検証・配置/削除) |
 | 🪞 **ミラー** | プレイヤーのブロック座標を中心に対称座標を生成 |
 | ↩️ **Undo/Redo** | 配置・削除どちらも `Map<BlockPos, BlockState>` で統一管理（削除Undoは元のブロック状態を復元） |
 | 🧩 **ブロックの向き** | クライアントがクリックした面 (`Direction`) をパケットでサーバーに送信し、`BlockPlaceContext` に反映 |
 | 📐 **寸法表示** | `DimensionDisplayState.java` でプレビュー中・配置後の寸法を管理し、`HudRenderer.java` で描画（配置後3秒表示・最後の1秒でフェードアウト） |
-| 🎯 **拡張リーチ** | サーバー側で `Attributes.BLOCK_INTERACTION_RANGE` に +27 のモディファイアを適用（バニラ5 + 27 = 32ブロック） |
+| 🎯 **拡張リーチ** | サーバー側で +27 のリーチ修飾子を適用（バニラのリーチ + 27 ≒ 32ブロック） |
+| ☁️ **空中指定** | 視線がブロックに当たらない場合、`ClientBuildHandler.java` が目の位置から視線方向へ `AIR_TARGET_DISTANCE`（6.0）ブロック先の位置を使用 |
 
 ---
 
@@ -203,3 +216,4 @@ private static void calculateCircle(List<BlockPos> positions, BlockPos center, i
         if (!positions.contains(pos)) positions.add(pos);
     }
 }
+```
