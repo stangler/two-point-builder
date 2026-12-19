@@ -150,7 +150,7 @@ public class ClientBuildHandler {
             return;
         }
 
-        // ── Area erase (ERASE_LINE / WALL / FLOOR / CUBE) ──
+        // ── Area erase (ERASE_BOX) ──
         if (mode.isErase()) {
             event.setCanceled(true);
             event.setSwingHand(false);
