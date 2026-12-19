@@ -20,6 +20,9 @@ public class BuildState {
     @Nullable
     public static BlockPos firstPos = null;
 
+    /** Click cooldown to prevent double-fire from InteractionKeyMappingTriggered */
+    public static int clickCooldown = 0;
+
     /** Whether the start point has been set */
     public static boolean isFirstPositionSet() {
         return firstPos != null;
@@ -28,6 +31,13 @@ public class BuildState {
     /** Resets the start point (when a mode is interrupted) */
     public static void reset() {
         firstPos = null;
+    }
+
+    /** Ticks the click cooldown; call once per client tick */
+    public static void tickCooldown() {
+        if (clickCooldown > 0) {
+            clickCooldown--;
+        }
     }
 
     /** Switches to the next build mode */
