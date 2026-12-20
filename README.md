@@ -17,7 +17,7 @@ A lightweight building-assistance mod for Minecraft 1.20.1 / Forge, inspired by 
 
 1. Download and run the **Forge installer for Minecraft 1.20.1** from the [official Forge website](https://files.minecraftforge.net/).
 
-2. Place `twopointbuilder-1.0.0.jar` in the following folder:
+2. Place `twopointbuilder-1.1.1.jar` in the following folder:
 
    ```
    %appdata%\.minecraft\mods\
@@ -151,7 +151,7 @@ gradlew.bat build
 ./gradlew build
 ```
 
-📦 After a successful build, `build/libs/twopointbuilder-1.0.0.jar` is generated. Place it in your `.minecraft/mods/` folder.
+📦 After a successful build, `build/libs/twopointbuilder-1.1.1.jar` is generated. Place it in your `.minecraft/mods/` folder.
 
 ### 🚀 Running in development
 

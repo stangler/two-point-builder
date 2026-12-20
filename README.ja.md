@@ -17,7 +17,7 @@ Minecraft 1.20.1 / Forge 向けの簡易建築支援Mod。
 ### 📝 手順
 
 1. [Forge 公式サイト](https://files.minecraftforge.net/) から **Minecraft 1.20.1 用の Forge** のインストーラーをダウンロードして実行する
-2. `twopointbuilder-1.0.0.jar` を以下のフォルダに置く
+2. `twopointbuilder-1.1.1.jar` を以下のフォルダに置く
 
    ```
    %appdata%\.minecraft\mods\
@@ -151,7 +151,7 @@ gradlew.bat build
 ./gradlew build
 ```
 
-📦 ビルド成功後、`build/libs/twopointbuilder-1.0.0.jar` が生成されます。
+📦 ビルド成功後、`build/libs/twopointbuilder-1.1.1.jar` が生成されます。
 これを `.minecraft/mods/` フォルダに置いてください。
 
 ### 🚀 開発時の起動
