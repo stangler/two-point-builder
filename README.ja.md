@@ -17,7 +17,7 @@ Minecraft 26.4 / NeoForge 向けの簡易建築支援Mod。
 ### 📝 手順
 
 1. [NeoForge 公式サイト](https://neoforged.net/) から **NeoForge 26.4.0.25-beta** のインストーラーをダウンロードして実行する
-2. `twopointbuilder-1.0.0.jar` を以下のフォルダに置く
+2. `twopointbuilder-1.1.1.jar` を以下のフォルダに置く
 
    ```
    %appdata%\.minecraft\mods\
@@ -30,15 +30,14 @@ Minecraft 26.4 / NeoForge 向けの簡易建築支援Mod。
 
 | 機能 | 説明 |
 | --- | --- |
-| **📏 Line** | 始点と終点を結ぶ直線にブロックを配置 |
-| **🧱 Wall** | 始点と終点の間に垂直な壁を配置 |
-| **🏢 Floor** | 始点と終点で囲まれた水平な床を配置 |
-| **📦 Cube** | 始点と終点のバウンディングボックス全体を埋める |
-| **🗑️ 削除モード** | 上記モードと同じ範囲指定でブロックを一括削除（赤いアウトラインでプレビュー） |
+| **📦 Normal** | クリックした位置に1ブロックを配置 |
+| **📦 Box** | 始点と終点のバウンディングボックス全体を埋める。2点が1軸上に揃う場合は線や平面になる |
+| **🗑️ Erase: Normal** | クリックした位置の1ブロックを削除 |
+| **🗑️ Erase: Box** | 始点と終点のバウンディングボックス内のブロックを一括削除 |
 | **🪞 ミラー** | プレイヤー位置を中心に X軸 / Z軸 / XZ軸 対称配置 |
-| **↩️ Undo/Redo** | 配置・削除どちらも取り消し・やり直し可能（最大20操作）。ドアの上半分など複数ブロックで構成されるブロックも正しく取り消し |
+| **↩️ Undo/Redo** | 配置・削除どちらも取り消し・やり直し可能（最大20操作） |
 | **🎯 拡張リーチ** | 最大32ブロック先にブロックを配置・削除可能 |
-| **🧩 特殊ブロック対応** | ドア・階段・ガラスペイン・エンドロッドなど向きや形状が変わるブロックも、クリックした面とプレイヤーの向きを反映して正しく配置 |
+| **🧩 特殊ブロック対応** | ドア・階段・ガラスペイン・エンドロッドなど向きが変わるブロックも、クリックした面とプレイヤーの向きを反映して正しく配置 |
 | **👁️ プレビュー** | 配置予定ブロックをシアン色、削除予定ブロックを赤色のアウトラインで可視化 |
 | **📐 寸法表示** | プレビュー中・配置後に選択範囲の寸法（X×Y×Z）と合計ブロック数をHUDに表示（配置後は3秒間表示され、最後の1秒でフェードアウト） |
 
@@ -48,7 +47,7 @@ Minecraft 26.4 / NeoForge 向けの簡易建築支援Mod。
 
 | キー | 操作 |
 | --- | --- |
-| `G` | 🔄 ビルドモードを切り替え (Normal → Line → Wall → Floor → Cube → 削除: Normal → 削除: Line → ...) |
+| `G` | 🔄 ビルドモードを切り替え (Normal → Box → 削除: Normal → 削除: Box → ...) |
 | `H` | 🪞 ミラー軸を切り替え (None → X → Z → XZ → ...) |
 | `Z` | ↩️ Undo（直前の配置・削除を取り消す） |
 | `Y` | 🔄 Redo（取り消した操作をやり直す） |
@@ -61,20 +60,19 @@ Minecraft 26.4 / NeoForge 向けの簡易建築支援Mod。
 ## 🪄 使い方
 
 
-> 空中でも始点・終点を指定可能（視線方向6ブロック先）。
-### 🧱 ブロックを配置する
+### 🧱 ブロックを配置する（Box モード）
 
-1. **[G]** キーでビルドモードを選ぶ（例: Wall）
+1. **[G]** キーで Box モードを選ぶ
 2. 🖐️ 手にブロックを持つ
-3. 🟦 壁の**始点**を右クリック → 画面にシアン色のアウトラインが表示される
-4. 🟦 壁の**終点**を右クリック → ブロックが一括配置される
+3. 🟦 **始点**を右クリック → 画面にシアン色のアウトラインが表示される
+4. 🟦 **終点**を右クリック → ブロックが一括配置される
 5. 🪞 ミラーを使う場合は **[H]** で軸を設定してから上記を行う
 
 > **Normal モード**の場合は1クリックで即座に1ブロック配置されます。
 
 ### 🗑️ ブロックを削除する
 
-1. **[G]** キーを何度か押して削除モードに切り替える（HUDに赤文字で「削除: Cube」等と表示される）
+1. **[G]** キーを何度か押して削除モードに切り替える（HUDに赤文字で「削除: Box」等と表示される）
 2. 🟥 削除したい範囲の**始点**を右クリック → 赤いアウトラインが表示される
 3. 🟥 範囲の**終点**を右クリック → 範囲内のブロックが一括削除される
 
@@ -93,13 +91,13 @@ Minecraft 26.4 / NeoForge 向けの簡易建築支援Mod。
 
 ```
 src/main/java/com/example/twopointbuilder/
-├── 📄 TwoPointBuilder.java          # メインクラス（ネットワーク・キーバインド登録、ログイン/ログアウト時のリーチ修復・データクリーンアップ）
+├── 📄 TwoPointBuilder.java          # メインクラス（Mod初期化、ネットワーク・キーバインド登録、リーチ修復・データクリーンアップ）
 │
 ├── 📂 build/
-│   ├── BuildMode.java           # ビルドモード列挙 (NORMAL/LINE/WALL/FLOOR/CUBE + 削除モード5種)
+│   ├── BuildMode.java           # ビルドモード列挙 (NORMAL/BOX + 削除モード)
 │   ├── MirrorAxis.java          # ミラー軸列挙 (NONE/X/Z/XZ)
 │   ├── BuildState.java          # クライアント側状態管理 (始点・モード)
-│   └── BlockCalculator.java     # ブロック座標計算ロジック (コアアルゴリズム、最大512ブロック)
+│   └── BlockCalculator.java     # ブロック座標計算ロジック (BOX埋め、最大512ブロック)
 │
 ├── 📂 client/
 │   ├── ModKeyBindings.java      # キーバインド定義・登録
@@ -140,7 +138,7 @@ gradlew.bat build
 ./gradlew build
 ```
 
-📦 ビルド成功後、`build/libs/twopointbuilder-1.0.0.jar` が生成されます。
+📦 ビルド成功後、`build/libs/twopointbuilder-1.1.1.jar` が生成されます。
 これを `.minecraft/mods/` フォルダに置いてください。
 
 ### 🚀 開発時の起動
@@ -189,17 +187,3 @@ gradlew.bat build
 1. `BuildMode.java` に新しい列挙値を追加（削除モードも必要なら `ERASE_` プレフィックスで対応するものも追加）
 2. `BlockCalculator.java` の `calculate()` のswitch文にケースを追加
 3. 計算メソッドを実装する
-
-### ⭕ Circle (円) モードの例
-
-```java
-private static void calculateCircle(List<BlockPos> positions, BlockPos center, int radius) {
-    int y = center.getY();
-    for (double angle = 0; angle < 360; angle += 1.0) {
-        double rad = Math.toRadians(angle);
-        int x = center.getX() + (int) Math.round(radius * Math.cos(rad));
-        int z = center.getZ() + (int) Math.round(radius * Math.sin(rad));
-        BlockPos pos = new BlockPos(x, y, z);
-        if (!positions.contains(pos)) positions.add(pos);
-    }
-}

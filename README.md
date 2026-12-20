@@ -17,7 +17,7 @@ A lightweight building-assistance mod for Minecraft 26.4 / NeoForge, inspired by
 
 1. Download and run the **NeoForge 26.4.0.25-beta** installer from the [official NeoForge website](https://neoforged.net/).
 
-2. Place `twopointbuilder-1.0.0.jar` in the following folder:
+2. Place `twopointbuilder-1.1.1.jar` in the following folder:
 
    ```
    %appdata%\.minecraft\mods\
@@ -31,15 +31,14 @@ A lightweight building-assistance mod for Minecraft 26.4 / NeoForge, inspired by
 
 | Feature | Description |
 | --- | --- |
-| **📏 Line** | Places blocks along a straight line between the start and end points |
-| **🧱 Wall** | Places a vertical wall between the start and end points |
-| **🏢 Floor** | Places a horizontal floor enclosed by the start and end points |
-| **📦 Cube** | Fills the entire bounding box between the start and end points |
-| **🗑️ Erase mode** | Removes blocks in bulk using the same area selection as the modes above (previewed with a red outline) |
+| **📦 Normal** | Places a single block at the clicked position |
+| **📦 Box** | Fills the bounding box between start and end points. When points align on an axis, it becomes a line or a plane |
+| **🗑️ Erase: Normal** | Removes a single block at the clicked position |
+| **🗑️ Erase: Box** | Removes all blocks in the bounding box between start and end points |
 | **🪞 Mirror** | Places blocks symmetrically around the player's position on the X axis, Z axis, or both (XZ) |
-| **↩️ Undo/Redo** | Undo and redo both placing and erasing (up to 20 operations). Multi-block structures such as the upper half of a door are restored correctly |
+| **↩️ Undo/Redo** | Undo and redo both placing and erasing (up to 20 operations) |
 | **🎯 Extended reach** | Place and remove blocks up to 32 blocks away |
-| **🧩 Special block support** | Blocks whose orientation or shape varies, such as doors, stairs, glass panes, and end rods, are placed correctly based on the clicked face and the player's facing direction |
+| **🧩 Special block support** | Blocks whose orientation varies, such as doors, stairs, glass panes, and end rods, are placed correctly based on the clicked face and player's facing direction |
 | **👁️ Preview** | Blocks to be placed are outlined in cyan, and blocks to be removed in red |
 | **📐 Dimension display** | Shows the selection size (X×Y×Z) and total block count on the HUD during preview and after placement (shown for 3 seconds after placement, fading out during the last second) |
 
@@ -49,7 +48,7 @@ A lightweight building-assistance mod for Minecraft 26.4 / NeoForge, inspired by
 
 | Key | Action |
 | --- | --- |
-| `G` | 🔄 Cycle build mode (Normal → Line → Wall → Floor → Cube → Erase: Normal → Erase: Line → ...) |
+| `G` | 🔄 Cycle build mode (Normal → Box → Erase: Normal → Erase: Box → ...) |
 | `H` | 🪞 Cycle mirror axis (None → X → Z → XZ → ...) |
 | `Z` | ↩️ Undo (reverts the last placement or removal) |
 | `Y` | 🔄 Redo (re-applies an undone operation) |
@@ -61,21 +60,19 @@ A lightweight building-assistance mod for Minecraft 26.4 / NeoForge, inspired by
 
 ## 🪄 Usage
 
-> 範囲指定モードでは、空中でも始点・終点を指定可能（視線方向6ブロック先）。
-
 ### 🧱 Placing blocks
 
-1. Press **[G]** to choose a build mode (e.g., Wall).
+1. Press **[G]** to choose Box mode.
 2. 🖐️ Hold a block in your hand.
-3. 🟦 Right-click the **start point** of the wall → a cyan outline appears on screen.
-4. 🟦 Right-click the **end point** of the wall → the blocks are placed all at once.
+3. 🟦 Right-click the **start point** → a cyan outline appears on screen.
+4. 🟦 Right-click the **end point** → the blocks are placed all at once.
 5. 🪞 To use mirroring, set the axis with **[H]** before the steps above.
 
 > In **Normal mode**, a single click immediately places one block.
 
 ### 🗑️ Removing blocks
 
-1. Press **[G]** repeatedly to switch to an erase mode (the HUD shows red text such as "Erase: Cube").
+1. Press **[G]** repeatedly to switch to an erase mode (the HUD shows red text such as "Erase: Box").
 2. 🟥 Right-click the **start point** of the area you want to remove → a red outline appears.
 3. 🟥 Right-click the **end point** of the area → all blocks in the area are removed at once.
 
@@ -93,13 +90,13 @@ A lightweight building-assistance mod for Minecraft 26.4 / NeoForge, inspired by
 
 ```
 src/main/java/com/example/twopointbuilder/
-├── 📄 TwoPointBuilder.java          # Main class (network and key binding registration, reach repair and data cleanup on login/logout)
+├── 📄 TwoPointBuilder.java          # Main class (mod initializer, network and key binding registration, reach repair and data cleanup on login/logout)
 │
 ├── 📂 build/
-│   ├── BuildMode.java           # Build mode enum (NORMAL/LINE/WALL/FLOOR/CUBE + 5 erase modes)
+│   ├── BuildMode.java           # Build mode enum (NORMAL/BOX + erase variants)
 │   ├── MirrorAxis.java          # Mirror axis enum (NONE/X/Z/XZ)
 │   ├── BuildState.java          # Client-side state management (start point, mode)
-│   └── BlockCalculator.java     # Block coordinate calculation logic (core algorithm, up to 512 blocks)
+│   └── BlockCalculator.java     # Block coordinate calculation logic (BOX fill, up to 512 blocks)
 │
 ├── 📂 client/
 │   ├── ModKeyBindings.java      # Key binding definitions and registration
@@ -140,7 +137,7 @@ gradlew.bat build
 ./gradlew build
 ```
 
-📦 After a successful build, `build/libs/twopointbuilder-1.0.0.jar` is generated. Place it in your `.minecraft/mods/` folder.
+📦 After a successful build, `build/libs/twopointbuilder-1.1.1.jar` is generated. Place it in your `.minecraft/mods/` folder.
 
 ### 🚀 Running in development
 
@@ -188,18 +185,3 @@ gradlew.bat build
 1. Add a new enum value to `BuildMode.java` (if an erase variant is also needed, add the matching one with the `ERASE_` prefix).
 2. Add a case to the `switch` statement in `calculate()` in `BlockCalculator.java`.
 3. Implement the calculation method.
-
-### ⭕ Example: Circle mode
-
-```
-private static void calculateCircle(List<BlockPos> positions, BlockPos center, int radius) {
-    int y = center.getY();
-    for (double angle = 0; angle < 360; angle += 1.0) {
-        double rad = Math.toRadians(angle);
-        int x = center.getX() + (int) Math.round(radius * Math.cos(rad));
-        int z = center.getZ() + (int) Math.round(radius * Math.sin(rad));
-        BlockPos pos = new BlockPos(x, y, z);
-        if (!positions.contains(pos)) positions.add(pos);
-    }
-}
-```
