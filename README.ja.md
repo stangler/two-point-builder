@@ -17,7 +17,7 @@ Minecraft 26.4 / NeoForge 向けの簡易建築支援Mod。
 ### 📝 手順
 
 1. [NeoForge 公式サイト](https://neoforged.net/) から **NeoForge 26.4.0.25-beta** のインストーラーをダウンロードして実行する
-2. `twopointbuilder-1.2.0.jar` を以下のフォルダに置く
+2. `twopointbuilder-1.2.0-neoforge-26.4.jar` を以下のフォルダに置く
 
    ```
    %appdata%\.minecraft\mods\
@@ -138,7 +138,7 @@ gradlew.bat build
 ./gradlew build
 ```
 
-📦 ビルド成功後、`build/libs/twopointbuilder-1.2.0.jar` が生成されます。
+📦 ビルド成功後、`build/libs/twopointbuilder-1.2.0-neoforge-26.4.jar` が生成されます。
 これを `.minecraft/mods/` フォルダに置いてください。
 
 ### 🚀 開発時の起動
