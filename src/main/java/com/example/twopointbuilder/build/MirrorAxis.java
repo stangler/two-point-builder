@@ -8,19 +8,20 @@ package com.example.twopointbuilder.build;
  * XZ   : mirrors on both axes (4-way symmetry)
  */
 public enum MirrorAxis {
-    NONE("None"),
-    X("X-Axis"),
-    Z("Z-Axis"),
-    XZ("X+Z Axes");
+    NONE("hud.twopointbuilder.mirror.none"),
+    X("hud.twopointbuilder.mirror.x"),
+    Z("hud.twopointbuilder.mirror.z"),
+    XZ("hud.twopointbuilder.mirror.xz");
 
-    private final String displayName;
+    private final String translationKey;
 
-    MirrorAxis(String displayName) {
-        this.displayName = displayName;
+    MirrorAxis(String translationKey) {
+        this.translationKey = translationKey;
     }
 
-    public String getDisplayName() {
-        return displayName;
+    /** Translation key of the display name */
+    public String getTranslationKey() {
+        return translationKey;
     }
 
     /** Cycles to the next mirror axis */

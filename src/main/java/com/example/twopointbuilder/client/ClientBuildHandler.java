@@ -8,6 +8,7 @@ import com.example.twopointbuilder.network.PlaceBlocksPacket;
 import com.example.twopointbuilder.network.RedoPacket;
 import com.example.twopointbuilder.network.SyncModePacket;
 import com.example.twopointbuilder.network.UndoPacket;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -100,29 +101,36 @@ public class ClientBuildHandler {
             BuildState.cycleMode();
             ClientPacketDistributor.sendToServer(new SyncModePacket(BuildState.mode.ordinal()));
             DimensionDisplayState.INSTANCE.clearPreview();
-            sendHudMessage(mc, "§fBuild Mode: §e" + BuildState.mode.getDisplayName());
+            sendHudMessage(mc, Component.translatable("message.twopointbuilder.mode_changed",
+                    Component.translatable(BuildState.mode.getTranslationKey()).withStyle(ChatFormatting.YELLOW))
+                    .withStyle(ChatFormatting.WHITE));
         }
 
         if (ModKeyBindings.MIRROR_TOGGLE.consumeClick()) {
             BuildState.cycleMirror();
-            sendHudMessage(mc, "§fMirror: §e" + BuildState.mirror.getDisplayName());
+            sendHudMessage(mc, Component.translatable("message.twopointbuilder.mirror_changed",
+                    Component.translatable(BuildState.mirror.getTranslationKey()).withStyle(ChatFormatting.YELLOW))
+                    .withStyle(ChatFormatting.WHITE));
         }
 
         if (ModKeyBindings.UNDO.consumeClick()) {
             ClientPacketDistributor.sendToServer(new UndoPacket());
-            sendHudMessage(mc, "§eUndo");
+            sendHudMessage(mc, Component.translatable("message.twopointbuilder.undo")
+                    .withStyle(ChatFormatting.YELLOW));
         }
 
         if (ModKeyBindings.REDO.consumeClick()) {
             ClientPacketDistributor.sendToServer(new RedoPacket());
-            sendHudMessage(mc, "§eRedo");
+            sendHudMessage(mc, Component.translatable("message.twopointbuilder.redo")
+                    .withStyle(ChatFormatting.YELLOW));
         }
 
         if (ModKeyBindings.CANCEL.consumeClick()) {
             if (BuildState.isFirstPositionSet()) {
                 BuildState.reset();
                 DimensionDisplayState.INSTANCE.clearPreview();
-                sendHudMessage(mc, "§cBuild cancelled");
+                sendHudMessage(mc, Component.translatable("message.twopointbuilder.cancelled")
+                        .withStyle(ChatFormatting.RED));
             }
         }
     }
@@ -148,7 +156,8 @@ public class ClientBuildHandler {
             BlockPos targetPos = blockHit.getBlockPos();
             ClientPacketDistributor.sendToServer(new DeleteBlocksPacket(List.of(targetPos)));
             DimensionDisplayState.INSTANCE.onPlaced(targetPos, targetPos);
-            sendHudMessage(mc, "§c1 block erased");
+            sendHudMessage(mc, Component.translatable("message.twopointbuilder.erased_one")
+                    .withStyle(ChatFormatting.RED));
             return;
         }
 
@@ -182,7 +191,8 @@ public class ClientBuildHandler {
             BlockPos targetPos = blockHit.getBlockPos().relative(blockHit.getDirection());
             ClientPacketDistributor.sendToServer(new PlaceBlocksPacket(List.of(targetPos), blockHit.getDirection()));
             DimensionDisplayState.INSTANCE.onPlaced(targetPos, targetPos);
-            sendHudMessage(mc, "§a1 block placed");
+            sendHudMessage(mc, Component.translatable("message.twopointbuilder.placed_one")
+                    .withStyle(ChatFormatting.GREEN));
             return;
         }
 
@@ -206,8 +216,9 @@ public class ClientBuildHandler {
         if (!BuildState.isFirstPositionSet()) {
             BuildState.firstPos = targetPos;
             BuildState.clickCooldown = 5;
-            sendHudMessage(mc, "§cErase start: §f" + targetPos.toShortString()
-                    + " §7| Click again to set the end point");
+            sendHudMessage(mc, Component.translatable("message.twopointbuilder.erase_start",
+                    Component.literal(targetPos.toShortString()).withStyle(ChatFormatting.WHITE))
+                    .withStyle(ChatFormatting.RED));
         } else {
             BlockPos playerPos = mc.player.blockPosition();
             List<BlockPos> positions = BlockCalculator.calculate(
@@ -218,13 +229,15 @@ public class ClientBuildHandler {
                     playerPos);
 
             if (positions.isEmpty()) {
-                sendHudMessage(mc, "§cNo blocks to erase");
+                sendHudMessage(mc, Component.translatable("message.twopointbuilder.no_blocks_erase")
+                        .withStyle(ChatFormatting.RED));
                 return;
             }
 
             ClientPacketDistributor.sendToServer(new DeleteBlocksPacket(positions));
             DimensionDisplayState.INSTANCE.onPlaced(BuildState.firstPos, targetPos);
-            sendHudMessage(mc, "§c" + positions.size() + " blocks erased");
+            sendHudMessage(mc, Component.translatable("message.twopointbuilder.erased_many", positions.size())
+                    .withStyle(ChatFormatting.RED));
 
             BuildState.reset();
         }
@@ -235,8 +248,9 @@ public class ClientBuildHandler {
         if (!BuildState.isFirstPositionSet()) {
             BuildState.firstPos = targetPos;
             BuildState.clickCooldown = 5;
-            sendHudMessage(mc, "§aStart: §f" + targetPos.toShortString()
-                    + " §7| Click again to set the end point");
+            sendHudMessage(mc, Component.translatable("message.twopointbuilder.start",
+                    Component.literal(targetPos.toShortString()).withStyle(ChatFormatting.WHITE))
+                    .withStyle(ChatFormatting.GREEN));
         } else {
             BlockPos playerPos = mc.player.blockPosition();
             List<BlockPos> positions = BlockCalculator.calculate(
@@ -247,21 +261,23 @@ public class ClientBuildHandler {
                     playerPos);
 
             if (positions.isEmpty()) {
-                sendHudMessage(mc, "§cNo blocks to place");
+                sendHudMessage(mc, Component.translatable("message.twopointbuilder.no_blocks_place")
+                        .withStyle(ChatFormatting.RED));
                 return;
             }
 
             ClientPacketDistributor.sendToServer(new PlaceBlocksPacket(positions, direction));
             DimensionDisplayState.INSTANCE.onPlaced(BuildState.firstPos, targetPos);
-            sendHudMessage(mc, "§a" + positions.size() + " blocks placed");
+            sendHudMessage(mc, Component.translatable("message.twopointbuilder.placed_many", positions.size())
+                    .withStyle(ChatFormatting.GREEN));
 
             BuildState.reset();
         }
     }
 
-    private static void sendHudMessage(Minecraft mc, String message) {
+    private static void sendHudMessage(Minecraft mc, Component message) {
         if (mc.player != null) {
-            mc.gui.hud.setOverlayMessage(Component.literal(message), false);
+            mc.gui.hud.setOverlayMessage(message, false);
         }
     }
 }

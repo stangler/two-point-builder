@@ -1,6 +1,9 @@
 package com.example.twopointbuilder.build;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 
 import javax.annotation.Nullable;
 
@@ -51,15 +54,26 @@ public class BuildState {
         mirror = mirror.next();
     }
 
-    /** Builds the status string shown on the HUD */
-    public static String getStatusText() {
+    /** Builds the status text shown on the HUD */
+    public static Component getStatusText() {
+        MutableComponent prefix = Component.literal("[Two Point Builder] ")
+                .withStyle(ChatFormatting.GRAY);
         if (mode == BuildMode.NORMAL) {
-            return "§7[Two Point Builder] §fNormal Mode";
+            return prefix.append(Component.translatable("status.twopointbuilder.normal_mode")
+                    .withStyle(ChatFormatting.WHITE));
         }
-        String mirrorStr = mirror == MirrorAxis.NONE ? "" : " §e| Mirror: " + mirror.getDisplayName();
-        String posStr = isFirstPositionSet()
-                ? " §a| Start: " + firstPos.toShortString() + " → §bRight-click to set the end point"
-                : " §7| §bRight-click to set the start point";
-        return "§7[Two Point Builder] §f" + mode.getDisplayName() + mirrorStr + posStr;
+        MutableComponent text = prefix.append(Component.translatable(mode.getTranslationKey())
+                .withStyle(ChatFormatting.WHITE));
+        if (mirror != MirrorAxis.NONE) {
+            text.append(Component.translatable("status.twopointbuilder.mirror",
+                    Component.translatable(mirror.getTranslationKey()).withStyle(ChatFormatting.YELLOW))
+                    .withStyle(ChatFormatting.YELLOW));
+        }
+        text.append(isFirstPositionSet()
+                ? Component.translatable("status.twopointbuilder.start_set", firstPos.toShortString())
+                        .withStyle(ChatFormatting.GREEN)
+                : Component.translatable("status.twopointbuilder.start_unset")
+                        .withStyle(ChatFormatting.GRAY));
+        return text;
     }
 }

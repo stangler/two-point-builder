@@ -1,0 +1,53 @@
+{
+    "key.category.twopointbuilder.category": "ツーポイントビルダー",
+    "key.twopointbuilder.mode_toggle": "建築モードを切り替え",
+    "key.twopointbuilder.mirror_toggle": "ミラーの向きを切り替え",
+    "key.twopointbuilder.undo": "1つ戻す",
+    "key.twopointbuilder.redo": "1つ進める",
+    "key.twopointbuilder.cancel": "キャンセル",
+
+    "hud.twopointbuilder.mode.normal": "通常",
+    "hud.twopointbuilder.mode.box": "直方体",
+    "hud.twopointbuilder.mode.erase_normal": "削除: 通常",
+    "hud.twopointbuilder.mode.erase_box": "削除: 直方体",
+
+    "hud.twopointbuilder.mirror.none": "なし",
+    "hud.twopointbuilder.mirror.x": "X軸",
+    "hud.twopointbuilder.mirror.z": "Z軸",
+    "hud.twopointbuilder.mirror.xz": "X+Z軸",
+
+    "hud.twopointbuilder.mirror_suffix": "| ミラー: %s",
+    "hud.twopointbuilder.action.place_one": "右クリックで1ブロック設置",
+    "hud.twopointbuilder.action.erase_one": "右クリックで1ブロック削除",
+    "hud.twopointbuilder.action.set_start": "右クリックで始点を指定",
+    "hud.twopointbuilder.action.set_end": "右クリックで終点を指定",
+    "hud.twopointbuilder.action.set_end_erase": "右クリックで終点を指定 (削除実行)",
+    "hud.twopointbuilder.action.cancel": "[Escape: キャンセル]",
+    "hud.twopointbuilder.action_line": "%s  %s",
+    "hud.twopointbuilder.hud.total": "合計: %dブロック",
+    "hud.twopointbuilder.hud.total_erase": "合計: %dブロック削除",
+
+    "hud.twopointbuilder.dim.size_one": "%dブロック",
+    "hud.twopointbuilder.dim.size_plural": "%dブロック",
+    "hud.twopointbuilder.dim.size_2d": "%dブロック × %dブロック",
+    "hud.twopointbuilder.dim.size_3d": "%d × %d × %dブロック",
+
+    "message.twopointbuilder.mode_changed": "建築モード: %s",
+    "message.twopointbuilder.mirror_changed": "ミラー: %s",
+    "message.twopointbuilder.undo": "元に戻す",
+    "message.twopointbuilder.redo": "やり直す",
+    "message.twopointbuilder.cancelled": "キャンセルしました",
+    "message.twopointbuilder.placed_one": "1ブロック置きました",
+    "message.twopointbuilder.erased_one": "1ブロック削除しました",
+    "message.twopointbuilder.placed_many": "%dブロック置きました",
+    "message.twopointbuilder.erased_many": "%dブロック削除しました",
+    "message.twopointbuilder.start": "始点: %s | もう一度クリックで終点を指定",
+    "message.twopointbuilder.erase_start": "削除始点: %s | もう一度クリックで終点を指定",
+    "message.twopointbuilder.no_blocks_place": "設置できるブロックがありません",
+    "message.twopointbuilder.no_blocks_erase": "削除できるブロックがありません",
+
+    "status.twopointbuilder.normal_mode": "通常モード",
+    "status.twopointbuilder.mirror": " | ミラー: %s",
+    "status.twopointbuilder.start_set": " | 始点: %s → 右クリックで終点を指定",
+    "status.twopointbuilder.start_unset": " | 右クリックで始点を指定"
+}

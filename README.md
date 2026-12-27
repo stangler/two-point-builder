@@ -17,7 +17,7 @@ A lightweight building-assistance mod for Minecraft 26.4 / NeoForge, inspired by
 
 1. Download and run the **NeoForge 26.4.0.25-beta** installer from the [official NeoForge website](https://neoforged.net/).
 
-2. Place `twopointbuilder-1.1.1.jar` in the following folder:
+2. Place `twopointbuilder-1.2.0.jar` in the following folder:
 
    ```
    %appdata%\.minecraft\mods\
@@ -137,7 +137,7 @@ gradlew.bat build
 ./gradlew build
 ```
 
-📦 After a successful build, `build/libs/twopointbuilder-1.1.1.jar` is generated. Place it in your `.minecraft/mods/` folder.
+📦 After a successful build, `build/libs/twopointbuilder-1.2.0.jar` is generated. Place it in your `.minecraft/mods/` folder.
 
 ### 🚀 Running in development
 
