@@ -2,8 +2,11 @@ package com.example.twopointbuilder.client;
 
 import com.example.twopointbuilder.build.BuildMode;
 import com.example.twopointbuilder.build.BuildState;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
@@ -23,26 +26,38 @@ public class HudRenderer {
         int y = 6;
         int lineHeight = 10;
 
-        String modeText = isErase
-                ? "§c" + mode.getDisplayName()
-                : "§b" + mode.getDisplayName();
-        String mirrorText = "§7| Mirror: " + BuildState.mirror.getDisplayName();
-        guiGraphics.drawString(mc.font, "§f[TPB] " + modeText + " " + mirrorText,
-                x, y, 0xFFFFFFFF, false);
+        MutableComponent modeName = Component.translatable(mode.getTranslationKey())
+                .withStyle(isErase ? ChatFormatting.RED : ChatFormatting.AQUA);
+        MutableComponent mirrorName = Component.translatable(BuildState.mirror.getTranslationKey())
+                .withStyle(ChatFormatting.GRAY);
+        MutableComponent line1 = Component.literal("[TPB] ").withStyle(ChatFormatting.WHITE)
+                .append(modeName)
+                .append(Component.translatable("hud.twopointbuilder.mirror_suffix", mirrorName)
+                        .withStyle(ChatFormatting.GRAY));
+        guiGraphics.drawString(mc.font, line1, x, y, 0xFFFFFFFF, false);
         y += lineHeight;
 
+        MutableComponent action;
         if (!BuildState.isFirstPositionSet()) {
-            String action = (mode == BuildMode.NORMAL || mode == BuildMode.ERASE_NORMAL)
-                    ? (isErase ? "Right-click to erase 1 block" : "Right-click to place 1 block")
-                    : "Right-click to set the start point";
-            guiGraphics.drawString(mc.font,
-                    "§7" + action + "  §8[Escape: Cancel]",
-                    x, y, 0xFFFFFFFF, false);
+            if (mode == BuildMode.NORMAL || mode == BuildMode.ERASE_NORMAL) {
+                action = Component.translatable(isErase
+                        ? "hud.twopointbuilder.action.erase_one"
+                        : "hud.twopointbuilder.action.place_one");
+            } else {
+                action = Component.translatable("hud.twopointbuilder.action.set_start");
+            }
         } else {
-            guiGraphics.drawString(mc.font,
-                    "§7Right-click to set the end point" + (isErase ? " (confirm erase)" : "") + "  §8[Escape: Cancel]",
-                    x, y, 0xFFFFFFFF, false);
+            action = Component.translatable(isErase
+                    ? "hud.twopointbuilder.action.set_end_erase"
+                    : "hud.twopointbuilder.action.set_end");
         }
+        action = action.copy().withStyle(ChatFormatting.GRAY);
+        MutableComponent cancel = Component.translatable("hud.twopointbuilder.action.cancel")
+                .withStyle(ChatFormatting.DARK_GRAY);
+        guiGraphics.drawString(mc.font,
+                Component.translatable("hud.twopointbuilder.action_line", action, cancel)
+                        .withStyle(ChatFormatting.GRAY),
+                x, y, 0xFFFFFFFF, false);
         y += lineHeight;
 
         int lineColor = isErase ? 0xFFCC0000 : 0xFF00CCCC;
@@ -57,28 +72,37 @@ public class HudRenderer {
             int dx = dim.getSizeX();
             int dy = dim.getSizeY();
             int dz = dim.getSizeZ();
-            String dimText = formatDimText(dx, dy, dz);
+            MutableComponent dimText = formatDimText(dx, dy, dz);
 
             boolean previewing = BuildState.isFirstPositionSet();
-            String arrow = previewing ? " §e>" : "";
+            if (previewing) {
+                dimText.append(Component.literal(" "))
+                        .append(Component.literal(">").withStyle(ChatFormatting.YELLOW));
+            }
 
             int dimColor = (a << 24) | 0xFFFFFF;
-            guiGraphics.drawString(mc.font, dimText + arrow, x, y, dimColor, false);
+            guiGraphics.drawString(mc.font, dimText, x, y, dimColor, false);
             y += lineHeight;
 
             int total = dx * dy * dz;
-            String totalLabel = isErase
-                    ? "§cTotal: " + total + " blocks to erase"
-                    : "§fTotal: " + total + " blocks";
+            MutableComponent totalLabel = Component.translatable(
+                    isErase
+                            ? "hud.twopointbuilder.hud.total_erase"
+                            : "hud.twopointbuilder.hud.total",
+                    total).withStyle(isErase ? ChatFormatting.RED : ChatFormatting.WHITE);
             int totalColor = (a << 24) | (isErase ? 0xFF4444 : 0xFFFFFF);
             guiGraphics.drawString(mc.font, totalLabel, x, y, totalColor, false);
         }
     }
 
-    private static String formatDimText(int dx, int dy, int dz) {
-        if (dy == 1 && dz == 1) return dx + (dx == 1 ? " block" : " blocks");
-        if (dy == 1)             return dx + " blocks x " + dz + " blocks";
-        if (dz == 1)             return dx + " blocks x " + dy + " blocks";
-        return dx + " x " + dy + " x " + dz + " blocks";
+    private static MutableComponent formatDimText(int dx, int dy, int dz) {
+        if (dy == 1 && dz == 1) {
+            return Component.translatable(dx == 1
+                    ? "hud.twopointbuilder.dim.size_one"
+                    : "hud.twopointbuilder.dim.size_plural", dx);
+        }
+        if (dy == 1) return Component.translatable("hud.twopointbuilder.dim.size_2d", dx, dz);
+        if (dz == 1) return Component.translatable("hud.twopointbuilder.dim.size_2d", dx, dy);
+        return Component.translatable("hud.twopointbuilder.dim.size_3d", dx, dy, dz);
     }
 }

@@ -1,10 +1,16 @@
 package com.example.twopointbuilder.build;
 
 public enum BuildMode {
-    NORMAL,
-    BOX,
-    ERASE_NORMAL,
-    ERASE_BOX;
+    NORMAL("hud.twopointbuilder.mode.normal"),
+    BOX("hud.twopointbuilder.mode.box"),
+    ERASE_NORMAL("hud.twopointbuilder.mode.erase_normal"),
+    ERASE_BOX("hud.twopointbuilder.mode.erase_box");
+
+    private final String translationKey;
+
+    BuildMode(String translationKey) {
+        this.translationKey = translationKey;
+    }
 
     /** Returns whether this is an erase mode */
     public boolean isErase() {
@@ -29,13 +35,8 @@ public enum BuildMode {
         return values[(this.ordinal() + 1) % values.length];
     }
 
-    /** Name shown in the HUD and logs */
-    public String getDisplayName() {
-        return switch (this) {
-            case NORMAL       -> "Normal";
-            case BOX          -> "Box";
-            case ERASE_NORMAL -> "Erase: Normal";
-            case ERASE_BOX    -> "Erase: Box";
-        };
+    /** Translation key of the name shown in the HUD and messages */
+    public String getTranslationKey() {
+        return translationKey;
     }
 }

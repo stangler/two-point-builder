@@ -1,8 +1,53 @@
 {
-    "key.category.twopointbuilder.category": "Two Point Builder",
+    "key.categories.twopointbuilder": "Two Point Builder",
     "key.twopointbuilder.mode_toggle": "Switch Build Mode",
     "key.twopointbuilder.mirror_toggle": "Switch Mirror Direction",
     "key.twopointbuilder.undo": "Go Back One Step",
     "key.twopointbuilder.redo": "Go Forward One Step",
-    "key.twopointbuilder.cancel": "Cancel"
+    "key.twopointbuilder.cancel": "Cancel",
+
+    "hud.twopointbuilder.mode.normal": "Normal",
+    "hud.twopointbuilder.mode.box": "Box",
+    "hud.twopointbuilder.mode.erase_normal": "Erase: Normal",
+    "hud.twopointbuilder.mode.erase_box": "Erase: Box",
+
+    "hud.twopointbuilder.mirror.none": "None",
+    "hud.twopointbuilder.mirror.x": "X-Axis",
+    "hud.twopointbuilder.mirror.z": "Z-Axis",
+    "hud.twopointbuilder.mirror.xz": "X+Z Axes",
+
+    "hud.twopointbuilder.mirror_suffix": "| Mirror: %s",
+    "hud.twopointbuilder.action.place_one": "Right-click to place 1 block",
+    "hud.twopointbuilder.action.erase_one": "Right-click to erase 1 block",
+    "hud.twopointbuilder.action.set_start": "Right-click to set the start point",
+    "hud.twopointbuilder.action.set_end": "Right-click to set the end point",
+    "hud.twopointbuilder.action.set_end_erase": "Right-click to set the end point (confirm erase)",
+    "hud.twopointbuilder.action.cancel": "[Escape: Cancel]",
+    "hud.twopointbuilder.action_line": "%s  %s",
+    "hud.twopointbuilder.hud.total": "Total: %d blocks",
+    "hud.twopointbuilder.hud.total_erase": "Total: %d blocks to erase",
+
+    "hud.twopointbuilder.dim.size_one": "%d block",
+    "hud.twopointbuilder.dim.size_plural": "%d blocks",
+    "hud.twopointbuilder.dim.size_2d": "%d blocks x %d blocks",
+    "hud.twopointbuilder.dim.size_3d": "%d x %d x %d blocks",
+
+    "message.twopointbuilder.mode_changed": "Build Mode: %s",
+    "message.twopointbuilder.mirror_changed": "Mirror: %s",
+    "message.twopointbuilder.undo": "Undo",
+    "message.twopointbuilder.redo": "Redo",
+    "message.twopointbuilder.cancelled": "Build cancelled",
+    "message.twopointbuilder.placed_one": "1 block placed",
+    "message.twopointbuilder.erased_one": "1 block erased",
+    "message.twopointbuilder.placed_many": "%d blocks placed",
+    "message.twopointbuilder.erased_many": "%d blocks erased",
+    "message.twopointbuilder.start": "Start: %s | Click again to set the end point",
+    "message.twopointbuilder.erase_start": "Erase start: %s | Click again to set the end point",
+    "message.twopointbuilder.no_blocks_place": "No blocks to place",
+    "message.twopointbuilder.no_blocks_erase": "No blocks to erase",
+
+    "status.twopointbuilder.normal_mode": "Normal Mode",
+    "status.twopointbuilder.mirror": " | Mirror: %s",
+    "status.twopointbuilder.start_set": " | Start: %s → Right-click to set the end point",
+    "status.twopointbuilder.start_unset": " | Right-click to set the start point"
 }
