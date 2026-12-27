@@ -1,10 +1,10 @@
 {
-    "key.category.twopointbuilder.category": "ツーポイントビルダー",
-    "key.twopointbuilder.mode_toggle": "建築モードを切り替え",
-    "key.twopointbuilder.mirror_toggle": "ミラーの向きを切り替え",
-    "key.twopointbuilder.undo": "1つ戻す",
-    "key.twopointbuilder.redo": "1つ進める",
-    "key.twopointbuilder.cancel": "キャンセル",
+    "key.category.twopointbuilder.category": "Two Point Builder",
+    "key.twopointbuilder.mode_toggle": "作り方を切り替える",
+    "key.twopointbuilder.mirror_toggle": "かがみの向きを切り替える",
+    "key.twopointbuilder.undo": "1つもどす",
+    "key.twopointbuilder.redo": "1つすすめる",
+    "key.twopointbuilder.cancel": "やめる",
 
     "hud.twopointbuilder.mode.normal": "通常",
     "hud.twopointbuilder.mode.box": "直方体",
